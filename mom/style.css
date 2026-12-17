@@ -1,0 +1,1173 @@
+/* Page content style: from the Niantic Spatial AutoCompass project page (nianticspatial.github.io/autocompass,
+   style.css), with additions for this page marked "added". */
+:root {
+  --accent: #578ddb;
+  --accent-dark: #1f58b8;   /* added: the accent, darker (the selected thumbnail of a sequence viewer) */
+}
+
+body {
+  background: #fff;
+  color: #212529;
+}
+
+.container {
+  width: 75%;
+}
+
+/* added: the 75% column is too narrow on phones */
+@media (max-width: 768px) {
+  .container { width: 100%; }
+}
+
+a {
+  color: var(--accent);
+}
+
+/* the line under a section heading has the box of the dark page's glowing line (dark.css), so the page does not
+   move when the mode changes; the light page draws its accent bar (0.3rem) in the middle of that box */
+hr {
+  height: 14px;
+  margin-top: -1.3rem;
+  margin-bottom: 0.45rem;
+  border: 0;
+  background: linear-gradient(var(--accent), var(--accent)) center / 100% 0.3rem no-repeat;
+  opacity: 1;
+}
+
+p {
+  text-align: justify;
+  font-size: 1.2em;
+}
+
+h3 {
+  padding-top: 3rem;
+  padding-bottom: 1rem;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);   /* added: the same size and weight in both modes */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* added: section anchors land below the sticky navigation bar */
+h3[id], section[id] {
+  scroll-margin-top: 56px;
+}
+
+h1 {
+  padding-top: 3rem;
+}
+
+.card {
+  margin-bottom: 5rem;
+}
+
+.card-text {
+  margin: 10px 0 10px 20px;
+}
+
+/* added: the links under the title, as pill buttons, with the same box in both modes (no jump when the mode
+   changes); the colours here are the light page's, dark.css has the dark page's */
+.ps-links a {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.3rem;
+  border: 1px solid rgba(31, 88, 184, 0.28);
+  border-radius: 999px;
+  background: rgba(87, 141, 219, 0.08);
+  color: var(--accent-dark);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+.ps-links a:hover, .ps-links a:focus-visible { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+.ps-links .fa-3x { font-size: 1.05em; }
+
+/* added: figures */
+.ps-figure {
+  width: 85%;
+  margin: 10px auto 0;
+}
+.ps-figure img, .ps-figure video {
+  width: 100%;
+  margin-top: 10px;
+}
+/* added: room round the figures, as on the dark page (where they sit on a white panel) */
+.ps-figure:not(.ps-figure--teaser) img { padding: 1.2rem; }
+@media (max-width: 768px) {
+  .ps-figure { width: 100%; }
+}
+
+/* added: the method name above the paper title, heavy like the intro title, with the same box in both modes. The
+   title block's bottom padding holds the dark page's planet edge; the light page has nothing there, so its band is
+   shorter. The only box that differs between the modes: the theme switch (index.html) scrolls by the difference, so
+   the page does not move. */
+main > .container:first-child { padding-bottom: 6.5rem !important; }
+html:not(.theme-dark) main > .container:first-child { padding-bottom: 3.5rem !important; }
+.ps-title-name {
+  position: relative;
+  z-index: 1;
+  width: fit-content;
+  margin: 3rem auto -2.4rem;
+  padding: 0 0.04em;
+  color: var(--accent);
+  font-size: clamp(3rem, 9vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* added: TL;DR under the teaser figure, which follows the abstract: a centred, larger statement (no box) that also
+   serves as the figure's caption. The four properties are bold,
+   each in its own colour with a marker stripe under it. */
+.ps-figure--teaser { margin-top: 2rem; }
+/* added: a section's text goes under its video */
+.ps-under { margin-top: 1rem; }
+.ps-tldr {
+  width: 82%;
+  margin: 1.4rem auto 1rem;
+  font-size: 1.5em;
+  line-height: 1.55;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .ps-tldr { width: 100%; font-size: 1.25em; }
+}
+.ps-kw {
+  white-space: nowrap;
+  padding: 0 0.08em;
+  background-repeat: no-repeat;
+  background-size: 100% 0.36em;
+  background-position: 0 90%;
+}
+.ps-kw--online  { color: #a3369a; background-image: linear-gradient(rgba(163, 54, 154, 0.18), rgba(163, 54, 154, 0.18)); }
+.ps-kw--scale   { color: #2563c9; background-image: linear-gradient(rgba(37, 99, 201, 0.18), rgba(37, 99, 201, 0.18)); }
+.ps-kw--gravity { color: #0f8a72; background-image: linear-gradient(rgba(15, 138, 114, 0.18), rgba(15, 138, 114, 0.18)); }
+.ps-kw--metric  { color: #c2560c; background-image: linear-gradient(rgba(194, 86, 12, 0.18), rgba(194, 86, 12, 0.18)); }
+.ps-kw--geo     { color: #8a3fc6; background-image: linear-gradient(rgba(138, 63, 198, 0.18), rgba(138, 63, 198, 0.18)); }
+/* the world tour's statement: its own colours, apart from the TL;DR's */
+.ps-kw--cities  { color: #0b7c99; background-image: linear-gradient(rgba(11, 124, 153, 0.18), rgba(11, 124, 153, 0.18)); }
+.ps-kw--hours   { color: #2b8a3e; background-image: linear-gradient(rgba(43, 138, 62, 0.18), rgba(43, 138, 62, 0.18)); }
+.ps-kw--frames  { color: #a26b00; background-image: linear-gradient(rgba(162, 107, 0, 0.18), rgba(162, 107, 0, 0.18)); }
+.ps-kw--metres  { color: #c0304f; background-image: linear-gradient(rgba(192, 48, 79, 0.18), rgba(192, 48, 79, 0.18)); }
+
+/* added: sequence gallery (assets/sequences.js): a large viewer, and under it a strip of thumbnails that play the
+   input video on hover */
+/* the width is capped by the window height, so that the viewer and the thumbnails are visible together */
+.ps-seq {
+  max-width: max(480px, calc((100vh - 335px) * 16 / 9));
+  margin: 1.5rem auto 0.5rem;
+}
+.ps-seq__stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #101214;
+}
+.ps-seq__stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+}
+/* the sequence's poster, over its video while the video has no frame yet; the video is hidden meanwhile, so that
+   nothing of the sequence shown before stays on screen (sequences.js) */
+.ps-seq__pane video.is-stale { opacity: 0; }
+.ps-seq__poster {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  pointer-events: none;
+}
+.ps-seq__poster.is-shown { opacity: 1; }
+/* a ring while the viewer wants to play and the video has not arrived (not for a blink: it fades in late) */
+.ps-seq__spin {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);                 /* a dark disc, so the ring also reads on a light poster */
+  box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+.ps-seq__stage.is-waiting .ps-seq__spin {
+  opacity: 1;
+  transition: opacity 0.2s ease 0.4s;
+  animation: ps-seq-spin 0.9s linear infinite;
+}
+.ps-seq__stage.has-split:not(.is-pip) .ps-seq__spin { display: none; }   /* the divider's handle sits there */
+@keyframes ps-seq-spin { to { transform: rotate(360deg); } }
+.ps-seq__stage:fullscreen { border-radius: 0; }
+.ps-seq__stage:fullscreen:not(.has-split) .ps-seq__pane--a video,
+.ps-seq__stage:fullscreen:not(.has-split) .ps-seq__pane--a .ps-seq__poster { object-fit: contain; }
+/* data-fit="right": the main video is the right-hand 16:9 part of a wider frame (a side-by-side video) */
+.ps-seq__stage.fit-right .ps-seq__pane--a video,
+.ps-seq__stage.fit-right .ps-seq__pane--a .ps-seq__poster,
+.ps-seq__stage.fit-right:fullscreen:not(.has-split) .ps-seq__pane--a video,
+.ps-seq__stage.fit-right:fullscreen:not(.has-split) .ps-seq__pane--a .ps-seq__poster { object-fit: cover; object-position: 100% 50%; }
+.ps-seq__stage.fit-right:fullscreen:not(.has-split) .ps-seq__pane--a {
+  left: 50%;
+  top: 50%;
+  bottom: auto;
+  width: min(100vw, 100vh * 16 / 9);
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+/* data-fit="right" with a second view behind the divider: the chase half of the frame (image | chase, 32:9) fills the
+   left pane and is cropped around its own centre, like the single videos of the other viewers. The frame is placed
+   by hand, because object-position cannot centre one half of a frame in a pane of any width. */
+.ps-seq__stage.fit-right.has-split .ps-seq__pane--a { container-type: size; }
+.ps-seq__stage.fit-right.has-split .ps-seq__pane--a video,
+.ps-seq__stage.fit-right.has-split .ps-seq__pane--a .ps-seq__poster {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: auto;
+  max-width: none;
+  height: 100%;
+  height: max(100cqh, 56.25cqw);      /* covers the pane, also a pane wider than 16:9 (full screen) */
+  aspect-ratio: 32 / 9;
+  object-fit: fill;
+  transform: translate(-75%, -50%);   /* the chase half's centre is at 75 % of the frame */
+}
+/* the two views side by side (.has-split: the sequence has a second view). --split is the divider, set by
+   sequences.js. Each video fills its pane and is cropped around its centre. */
+.ps-seq__pane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+.ps-seq__pane--a { left: 0; width: 100%; }
+.ps-seq__pane--b { display: none; left: var(--split, 50%); right: 0; }
+.ps-seq__stage.has-split .ps-seq__pane--a { width: var(--split, 50%); }
+.ps-seq__stage.has-split .ps-seq__pane--b { display: block; }
+.ps-seq__line,
+.ps-seq__handle { display: none; }
+.ps-seq__stage.has-split .ps-seq__line {
+  display: block;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 18px;
+  margin-left: -9px;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.ps-seq__line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 8px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+/* the handle stays fully inside the viewer when the divider is at an edge */
+.ps-seq__stage.has-split .ps-seq__handle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: 50%;
+  left: clamp(28px, var(--split, 50%), calc(100% - 28px));
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #212529;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.ps-seq__handle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ps-seq__handle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ps-seq__stage.is-splitting { cursor: ew-resize; user-select: none; }
+/* under the handle: the button that makes the second view a window (sequences.js makes it); it follows the handle */
+.ps-seq__pip { display: none; }
+.ps-seq__stage.has-split:not(.is-pip) .ps-seq__pip {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  top: calc(50% + 30px);
+  left: clamp(28px, var(--split, 50%), calc(100% - 28px));
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #212529;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.ps-seq__pip svg { width: 18px; height: 18px; fill: currentColor; }
+.ps-seq__pip:hover { background: #e9ecef; }
+.ps-seq__pip:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* the other layout of the two views (.is-pip, the visitor's choice by the button in the control bar): the first view
+   fills the stage and the second is a window over it (.ps-seq__float below), placed and sized by sequences.js */
+.ps-seq__stage.is-pip .ps-seq__pane--a { width: 100%; }
+.ps-seq__stage.is-pip .ps-seq__pane--b { right: auto; bottom: auto; }
+.ps-seq__stage.is-pip .ps-seq__line,
+.ps-seq__stage.is-pip .ps-seq__handle { display: none; }
+/* the input video in the corner of the viewer, shown when its first frame is there */
+.ps-seq__inset {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ps-seq__inset[hidden] { display: none; }
+.ps-seq__inset.is-ready { opacity: 1; pointer-events: auto; }
+/* a window over the main video (.ps-seq__float): the input video and, in the picture-in-picture layout, the second
+   view. The visitor moves it by dragging, resizes it by the arrow in its lower right corner and minimizes it by the
+   button in its upper left corner (sequences.js sets left, top, width and aspect ratio, and adds the marks) */
+.ps-seq__float {
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  cursor: grab;
+  touch-action: none;                /* a finger on it moves it, not the page */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ps-seq__float video { cursor: inherit; pointer-events: none; }
+.ps-seq__float.is-moving { cursor: grabbing; }
+.ps-seq__float.is-moving,
+.ps-seq__float.is-resizing { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.ps-seq__float:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ps-seq__grip,
+.ps-seq__min,
+.ps-seq__dock {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;                       /* what takes the pointer; the mark drawn is the dark disc inside */
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  touch-action: none;
+  opacity: 0.9;                      /* always there, so that they are found; full strength under the pointer */
+  transition: opacity 0.15s ease;
+}
+.ps-seq__grip { right: 0; bottom: 0; cursor: nwse-resize; }
+.ps-seq__min { left: 0; top: 0; cursor: pointer; }
+.ps-seq__dock { right: 0; top: 0; cursor: pointer; }   /* the second view's window: back beside the first view */
+.ps-seq__grip svg,
+.ps-seq__min svg,
+.ps-seq__dock svg {
+  width: 24px;
+  height: 24px;
+  padding: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);   /* readable on any picture */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.ps-seq__min .icon-open { display: none; }
+.ps-seq__min .is-solid { fill: currentColor; stroke: none; }
+.ps-seq__float:hover .ps-seq__grip,
+.ps-seq__float:hover .ps-seq__min,
+.ps-seq__float:hover .ps-seq__dock,
+.ps-seq__float:focus-visible .ps-seq__grip,
+.ps-seq__float:focus-visible .ps-seq__min,
+.ps-seq__float:focus-visible .ps-seq__dock,
+.ps-seq__min:focus-visible,
+.ps-seq__dock:focus-visible,
+.ps-seq__float.is-resizing .ps-seq__grip { opacity: 1; }
+.ps-seq__grip:hover svg,
+.ps-seq__min:hover svg,
+.ps-seq__dock:hover svg,
+.ps-seq__float.is-resizing .ps-seq__grip svg { background: rgba(0, 0, 0, 0.9); }
+.ps-seq__min:focus-visible,
+.ps-seq__dock:focus-visible { outline: none; }
+.ps-seq__min:focus-visible svg,
+.ps-seq__dock:focus-visible svg { box-shadow: 0 0 0 3px var(--accent); }
+/* the second view beside the first one is no window: its marks are hidden */
+.ps-seq__pane--b:not(.ps-seq__float) > .ps-seq__grip,
+.ps-seq__pane--b:not(.ps-seq__float) > .ps-seq__min,
+.ps-seq__pane--b:not(.ps-seq__float) > .ps-seq__dock,
+.ps-seq__pane--b:not(.ps-seq__float) > .ps-seq__name { display: none; }
+/* minimized: a chip with its name is left where its upper left corner was; a click on the chip brings it back
+   (also the comparison viewer's input video, compare.js) */
+.ps-seq__stage .ps-seq__float.is-min,
+.ps-cmp__frames .ps-seq__float.is-min {
+  display: flex;
+  align-items: center;
+  opacity: 1;                        /* also while the video, which is not loaded in this state, is not ready */
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+}
+.ps-seq__stage .ps-seq__float.is-min[hidden],
+.ps-cmp__frames .ps-seq__float.is-min[hidden] { display: none; }
+.ps-seq__stage .ps-seq__float.is-min:hover,
+.ps-cmp__frames .ps-seq__float.is-min:hover { background: rgba(0, 0, 0, 0.9); }
+.ps-seq__float.is-min.is-moving { cursor: grabbing; }
+.ps-seq__float.is-min video,
+.ps-seq__float.is-min .ps-seq__poster,
+.ps-seq__float.is-min .ps-seq__grip,
+.ps-seq__float.is-min .ps-seq__dock,
+.ps-seq__float.is-min .icon-min { display: none; }
+.ps-seq__float.is-min .ps-seq__min { position: static; order: -1; width: 30px; height: 28px; opacity: 1; cursor: inherit; }
+.ps-seq__float.is-min .ps-seq__min svg { padding: 2px; border-radius: 0; background: none; stroke-width: 2; }
+.ps-seq__float.is-min .icon-open { display: block; }
+.ps-seq__float.is-min .ps-seq__name {
+  position: static;
+  max-width: none;
+  padding: 0 0.6rem 0 0;
+  background: none;
+  font-size: 0.82rem;
+}
+.ps-seq__title {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+/* dashboard in the top right corner under the sequence's name (sequences.js draws the SVG and sets top): speed dial,
+   compass, distance travelled. Blue = ours, amber = ground truth. Semi-transparent, so that the view under it stays
+   visible; every label has a dark outline to stay readable on it. Its size follows the viewer's width, and it is
+   larger in full screen. */
+.ps-seq__tele {
+  position: absolute;
+  right: 12px;
+  top: 48px;
+  width: clamp(128px, 26%, 300px);
+  padding: 6px 6px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(24, 29, 39, 0.5), rgba(8, 10, 14, 0.44));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(1.5px);
+  backdrop-filter: blur(1.5px);
+  pointer-events: none;
+}
+.ps-seq__tele[hidden] { display: none; }
+.ps-seq__stage:fullscreen .ps-seq__tele { width: clamp(280px, 27%, 580px); border-radius: 24px; padding: 10px 10px 7px; }
+.ps-seq__stage:-webkit-full-screen .ps-seq__tele { width: clamp(280px, 27%, 580px); border-radius: 24px; padding: 10px 10px 7px; }
+.ps-seq__stage:fullscreen .ps-seq__title { font-size: 1.25rem; padding: 0.3rem 0.9rem; }
+.ps-seq__stage:-webkit-full-screen .ps-seq__title { font-size: 1.25rem; padding: 0.3rem 0.9rem; }
+.ps-seq__tele svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ps-seq__tele .tr { fill: none; stroke: rgba(255, 255, 255, 0.26); stroke-width: 5.5; stroke-linecap: round; }
+.ps-seq__tele .tr--ours { stroke: #6aa5ff; filter: drop-shadow(0 0 3px rgba(106, 165, 255, 0.9)); }
+.ps-seq__tele .rg { fill: none; stroke: rgba(255, 255, 255, 0.42); stroke-width: 1.8; }
+.ps-seq__tele .tk { stroke: rgba(255, 255, 255, 0.6); stroke-width: 1.1; }
+.ps-seq__tele .tk--major { stroke: #fff; stroke-width: 1.6; }
+.ps-seq__tele .pt { fill: #fff; filter: drop-shadow(0 0 3px rgba(106, 165, 255, 1)); }
+.ps-seq__tele .ar { fill: #6aa5ff; stroke: #fff; stroke-width: 1.1; stroke-linejoin: round; filter: drop-shadow(0 0 3px rgba(20, 60, 140, 0.9)); }
+.ps-seq__tele .mk { fill: #ffb648; stroke: rgba(0, 0, 0, 0.6); stroke-width: 0.7; }
+.ps-seq__tele .tx {
+  fill: #fff;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+  stroke: rgba(0, 0, 0, 0.5);
+  stroke-width: 1.9px;
+  stroke-linejoin: round;
+}
+.ps-seq__tele .tx--big { font-size: 27px; font-weight: 800; letter-spacing: -0.5px; stroke-width: 2.6px; }
+.ps-seq__tele .tx--big3 { font-size: 23px; }   /* walking speeds have a decimal */
+.ps-seq__tele .tx--unit { font-size: 9px; font-weight: 600; fill: rgba(255, 255, 255, 0.9); }
+.ps-seq__tele .tx--tick { font-size: 8.5px; font-weight: 600; fill: rgba(255, 255, 255, 0.92); }
+.ps-seq__tele .tx--card { font-size: 11px; font-weight: 700; fill: rgba(255, 255, 255, 0.92); }
+.ps-seq__tele .tx--north { fill: #fff; font-weight: 800; }
+.ps-seq__tele .tx--label { font-size: 8.5px; font-weight: 600; letter-spacing: 1px; fill: rgba(255, 255, 255, 0.85); }
+.ps-seq__tele .tx--val { font-size: 16.5px; font-weight: 800; stroke-width: 2.2px; }
+.ps-seq__tele .tx--gt { font-size: 11.5px; font-weight: 700; fill: #ffb648; stroke: rgba(0, 0, 0, 0.62); }
+.ps-seq__tele .tx--key { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; fill: #fff; text-anchor: start; }
+/* control bar: play, progress bar, time, speed, full screen. Shown while the pointer moves over the viewer, while a
+   control has keyboard focus, and while paused; always shown on touch screens. */
+.ps-seq__controls {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 6px;
+  border-radius: 22px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.ps-seq__stage:hover:not(.is-idle) .ps-seq__controls,
+.ps-seq__stage.has-focus .ps-seq__controls,
+.ps-seq__stage.is-paused .ps-seq__controls,
+.ps-seq__controls:hover { opacity: 1; }
+.ps-seq__stage.is-idle:not(.is-paused) video { cursor: none; }
+@media (hover: none) {
+  .ps-seq__controls { opacity: 1; }
+}
+.ps-seq__btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.ps-seq__btn[hidden] { display: none; }
+.ps-seq__btn:hover { background: rgba(255, 255, 255, 0.16); }
+.ps-seq__btn--text {
+  width: 54px;
+  padding: 0;
+  border-radius: 17px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ps-seq__time {
+  flex: none;
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* the two bars, progress and speed: --p is the filled part, set by sequences.js */
+.ps-seq__seek,
+.ps-seq__rate {
+  --p: 0%;
+  min-width: 0;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.ps-seq__seek {
+  flex: 1;
+  margin: 0 4px;
+}
+/* speed: the bar slides out to the left of the label, like the bar of a volume control */
+.ps-seq__speed {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+.ps-seq__rate {
+  width: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: width 0.2s ease, margin 0.2s ease, opacity 0.2s ease;
+}
+.ps-seq__speed:hover .ps-seq__rate,
+.ps-seq__speed.has-focus .ps-seq__rate,
+.ps-seq__speed.is-open .ps-seq__rate,
+.ps-seq__speed.is-dragging .ps-seq__rate {
+  width: 96px;
+  margin: 0 2px 0 8px;
+  opacity: 1;
+  pointer-events: auto;
+}
+.ps-seq__seek::-webkit-slider-runnable-track,
+.ps-seq__rate::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--accent) 0, var(--accent) var(--p), rgba(255, 255, 255, 0.32) var(--p), rgba(255, 255, 255, 0.32) 100%);
+}
+.ps-seq__seek::-webkit-slider-thumb,
+.ps-seq__rate::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: #fff;
+}
+.ps-seq__seek::-moz-range-track,
+.ps-seq__rate::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.32);
+}
+.ps-seq__seek::-moz-range-progress,
+.ps-seq__rate::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.ps-seq__seek::-moz-range-thumb,
+.ps-seq__rate::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+.ps-seq__seek:focus-visible,
+.ps-seq__rate:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 4px; }
+.ps-seq__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.ps-seq__btn .icon-pause { display: none; }
+.ps-seq__btn.is-playing .icon-pause { display: inline; }
+.ps-seq__btn.is-playing .icon-play { display: none; }
+.ps-seq__btn .icon-split { display: none; }             /* .ps-seq__layout: the icon of the layout it switches to */
+.ps-seq__btn.is-pip .icon-split { display: inline; }
+.ps-seq__btn.is-pip .icon-pip { display: none; }
+
+.ps-seq__strip {
+  margin-top: 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.ps-seq__track {
+  display: flex;
+  gap: 12px;
+  width: max-content;
+  margin: 0 auto;
+  padding: 5px;
+}
+/* a thumbnail has the shape of its image, but is at most as wide as the Boreas one (286:240): wider images (KITTI)
+   are cropped at the sides, so that all thumbnails are close to square */
+.ps-seq__thumb {
+  --h: 132px;
+  position: relative;
+  flex: none;
+  height: var(--h);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px transparent;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+.ps-seq__thumb img {
+  display: block;
+  width: auto;
+  max-width: calc(var(--h) * 286 / 240);
+  height: 100%;
+  object-fit: cover;
+}
+.ps-seq__thumb video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ps-seq__thumb.is-previewing video { opacity: 1; }
+.ps-seq__thumb:hover,
+.ps-seq__thumb:focus-visible { box-shadow: 0 0 0 3px rgba(87, 141, 219, 0.45); outline: 0; }
+/* the selected thumbnail: a dark ring, set off from the picture by a white gap so that it also reads on a blue sky
+   (it reaches 5 px out, the padding of .ps-seq__track), and its name as a bar in the ring's colour (rule below) */
+.ps-seq__thumb.is-active { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--accent-dark); }
+.ps-seq__name {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  max-width: calc(100% - 12px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ps-seq__thumb.is-active .ps-seq__name {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+  padding: 0.15rem 0.3rem;
+  border-radius: 0;
+  background: var(--accent-dark);
+  font-weight: 600;
+  text-align: center;
+}
+.ps-seq__hint {
+  margin: 0.6rem 0 0;
+  color: #6c757d;
+  font-size: 0.95rem;
+  text-align: center;
+}
+@media (max-width: 768px) {
+  .ps-seq__thumb { --h: 104px; }
+  .ps-seq__name { left: 4px; bottom: 4px; padding: 0.05rem 0.35rem; font-size: 0.72rem; }
+  .ps-seq__title { right: 8px; top: 8px; font-size: 0.8rem; }
+  .ps-seq__inset { left: 8px; top: 8px; }
+  .ps-seq__float { border-width: 1px; border-radius: 6px; }
+  .ps-seq__grip, .ps-seq__min, .ps-seq__dock { width: 28px; height: 28px; }
+  .ps-seq__grip svg, .ps-seq__min svg, .ps-seq__dock svg { width: 20px; height: 20px; padding: 4px; }
+  .ps-seq__float.is-min .ps-seq__min { width: 26px; height: 24px; }
+  .ps-seq__float.is-min .ps-seq__min svg { padding: 1px; }
+  .ps-seq__float.is-min .ps-seq__name { padding: 0 0.45rem 0 0; font-size: 0.72rem; }
+  .ps-seq__tele { right: 8px; padding: 3px 3px 2px; border-radius: 10px; }
+  .ps-seq__stage.has-split .ps-seq__handle {
+    left: clamp(22px, var(--split, 50%), calc(100% - 22px));
+    width: 36px;
+    height: 36px;
+    margin: -8px 0 0 -18px;   /* a little below the middle, clear of the input video */
+  }
+  .ps-seq__handle svg { width: 18px; height: 18px; }
+  .ps-seq__stage.has-split:not(.is-pip) .ps-seq__pip {   /* under the handle, which sits a little lower here */
+    top: calc(50% + 34px);
+    left: clamp(22px, var(--split, 50%), calc(100% - 22px));
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+  }
+  .ps-seq__pip svg { width: 16px; height: 16px; }
+  .ps-seq__controls { left: 6px; right: 6px; bottom: 6px; gap: 2px; padding: 2px 4px; }
+  .ps-seq__time { display: none; }
+  .ps-seq__speed:hover .ps-seq__rate,
+  .ps-seq__speed.has-focus .ps-seq__rate,
+  .ps-seq__speed.is-open .ps-seq__rate,
+  .ps-seq__speed.is-dragging .ps-seq__rate { width: 76px; margin: 0 0 0 4px; }
+}
+/* added: time-lapse videos (data-timelapse on .ps-seq; sequences.js counts in the time of the footage) */
+/* the clock on the video, under the sequence's name: the time and the speed, there while the control bar is hidden,
+   and under them the distance walked where the viewer has it */
+.ps-seq__clock {
+  position: absolute;
+  right: 12px;
+  top: 46px;
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 0.7em;
+  padding: 0.15rem 0.6rem;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ps-seq__stage:fullscreen .ps-seq__clock { top: 58px; padding: 0.25rem 0.85rem; font-size: 1.15rem; }
+.ps-seq__stage:-webkit-full-screen .ps-seq__clock { top: 58px; padding: 0.25rem 0.85rem; font-size: 1.15rem; }
+/* the distance walked, the clock's second line (data-distance): a bar, and the kilometres so far and in all */
+.ps-seq__km {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin: 1px 0 0.15rem;
+}
+.ps-seq__km[hidden] { display: none; }
+.ps-seq__kmbar {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(to right, #50a9ff var(--p, 0%), rgba(255, 255, 255, 0.22) var(--p, 0%));
+}
+.ps-seq__km > span:last-child { font-size: 0.85em; }
+/* the progress bar with a ruler of the footage's minutes under it: the bar is in a box with its ruler, and the
+   control bar (.ps-seq__controls--ruler) is 5 px taller at the bottom for the ruler's labels */
+.ps-seq__controls--ruler { padding-bottom: 8px; }
+.ps-seq__seekbox {
+  position: relative;
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  margin: 0 4px;
+}
+.ps-seq__seekbox .ps-seq__seek { width: 100%; margin: 0; }
+.ps-seq__ruler {
+  position: absolute;
+  left: 6px;               /* half the knob: where the bar's first and last value are */
+  right: 6px;
+  top: 50%;                /* the bar's line; the marks hang 3 px under it */
+  height: 0;
+  pointer-events: none;
+}
+.ps-seq__ruler span {
+  position: absolute;
+  top: 5px;
+  width: 1px;
+  height: 3px;
+  margin-left: -0.5px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.ps-seq__ruler .is-major { height: 5px; background: rgba(255, 255, 255, 0.85); }
+.ps-seq__ruler span[data-label]::after {
+  content: attr(data-label);
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* the time under the pointer, over the control bar */
+.ps-seq__at {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 16px);
+  transform: translateX(-50%);
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.82);
+  color: #fff;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ps-seq__at.is-shown { display: block; }
+/* the sequence's length on its thumbnail (data-length) */
+.ps-seq__len {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 768px) {
+  .ps-seq__clock { right: 8px; top: 38px; font-size: 0.74rem; }
+  .ps-seq__controls--ruler { padding-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-seq__thumb, .ps-seq__thumb video, .ps-seq__controls, .ps-seq__inset, .ps-seq__grip, .ps-seq__min, .ps-seq__dock, .ps-seq__rate { transition: none; }
+}
+
+/* added: world tour (assets/tour.js): a globe that covers the stage of a sequence viewer until a city is chosen */
+.ps-seq--tour .ps-seq__stage { background: #05060a; }
+/* "World" sits in the top right corner, the city's name left of it (--tour-back: the button's width, from tour.js) */
+.ps-seq--tour .ps-seq__stage.is-video .ps-seq__title { right: calc(20px + var(--tour-back, 86px)); }
+.ps-seq--tour [data-tour-credit] { display: block; min-height: 1.5em; }
+@media (hover: none) { .ps-hover-only { display: none; } }
+.ps-seq--tour .ps-seq__thumb { --h: 76px; }
+.ps-seq--tour .ps-seq__track { gap: 8px; }
+.ps-seq--tour .ps-seq__name { left: 4px; bottom: 4px; max-width: calc(100% - 8px); padding: 0.05rem 0.3rem; font-size: 0.7rem; }
+.ps-seq--tour .ps-seq__len { right: 4px; top: 4px; padding: 0 0.28rem; font-size: 0.66rem; }
+/* more cities than one row holds: rows of equal length (--tour-row: the width of a row, from tour.js);
+   a phone keeps the single row, which scrolls sideways */
+@media (min-width: 769px) {
+  .ps-seq--tour .ps-seq__strip { overflow-x: visible; }
+  .ps-seq--tour .ps-seq__track { flex-wrap: wrap; justify-content: center; width: auto; max-width: var(--tour-row, none); }
+}
+/* the cities as a gallery of two rows: a pale grey card with a hairline border; white tabs on its top and bottom border (assets/tour.js) move it two rows up or down. A touchpad
+   or wheel over the card scrolls it (no scrollbar shown; at either end the page scrolls on), and it rolls by itself,
+   slowly, until the visitor touches the page (tour.js). A phone keeps the single row that scrolls sideways */
+.ps-tour__cities {
+  position: relative;
+  margin: 20px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid #e3e7ed;
+  border-radius: 14px;
+  background: #f6f7f9;
+}
+.ps-tour__cities.has-more { padding: 16px 14px; }
+.ps-tour__cities .ps-seq__strip { margin-top: 0; }
+.ps-tour__arrow {
+  position: absolute;
+  left: 50%;
+  z-index: 1;
+  display: none;
+  place-items: center;
+  width: 52px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid #e3e7ed;
+  border-radius: 999px;
+  background: #fff;
+  color: #5b6573;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+  transform: translateX(-50%);
+  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.ps-tour__arrow--up { top: -12px; }
+.ps-tour__arrow--down { bottom: -12px; }
+.ps-tour__cities.has-more .ps-tour__arrow { display: grid; }
+.ps-tour__arrow:hover:not([aria-disabled="true"]) { color: var(--accent-dark); border-color: var(--accent); }
+.ps-tour__arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ps-tour__arrow[aria-disabled="true"] { opacity: 0.45; color: #aab1bc; cursor: default; }
+.ps-tour__arrow svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+@media (min-width: 769px) {
+  .ps-seq--tour .ps-tour__cities .ps-seq__strip {
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-height: var(--tour-rows-h, none);
+    scrollbar-width: none;
+  }
+  .ps-seq--tour .ps-tour__cities .ps-seq__strip::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 768px) {
+  .ps-tour__cities.has-more { padding: 10px 8px; }
+  .ps-tour__cities.has-more .ps-tour__arrow { display: none; }
+}
+.ps-tour {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #05060a;
+  cursor: grab;
+  user-select: none;
+}
+.ps-tour.is-grabbing { cursor: grabbing; }
+.ps-seq__stage.is-video .ps-tour { display: none; }
+/* under the globe the divider of the city's two views and the windows over the video (the input video, the second
+   view in the picture-in-picture layout) are out of reach, also for the keyboard */
+.ps-seq__stage.is-covered .ps-seq__handle,
+.ps-seq__stage.is-covered .ps-seq__line,
+.ps-seq__stage.is-covered .ps-seq__float,
+.ps-seq__stage.is-covered .ps-seq__pip { visibility: hidden; }
+.ps-tour__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: pan-y;        /* a vertical swipe still scrolls the page; a horizontal one turns the globe */
+}
+.ps-tour__canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+/* no WebGL: a still of the teaser's planet instead */
+.ps-tour.no-gl { background: #05060a url(assets/video/teaser_v2_first.webp) center / cover no-repeat; cursor: default; }
+.ps-tour.no-gl .ps-tour__canvas,
+.ps-tour.no-gl .ps-tour__markers,
+.ps-tour.no-gl .ps-tour__zoom { display: none; }
+.ps-tour__markers { position: absolute; inset: 0; pointer-events: none; }
+.ps-tour__marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.ps-tour__marker[hidden] { display: none; }
+.ps-tour__marker::before { content: ""; position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; border-radius: 50%; }
+.ps-tour__dot {
+  position: absolute;
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #6aa5ff;
+  box-shadow: 0 0 10px 3px rgba(106, 165, 255, 0.85);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.ps-tour__dot::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border: 1.5px solid rgba(140, 185, 255, 0.75);
+  border-radius: 50%;
+  animation: ps-tour-ping 2.4s ease-out infinite;
+}
+@keyframes ps-tour-ping {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(1.5); opacity: 0; }
+}
+.ps-tour__marker:hover,
+.ps-tour__marker:focus-visible { z-index: 2; outline: 0; }
+.ps-tour__marker:hover .ps-tour__dot,
+.ps-tour__marker:focus-visible .ps-tour__dot { background: #fff; transform: scale(1.25); }
+.ps-tour__label {
+  position: absolute;
+  left: 13px;
+  top: -12px;
+  padding: 0.12rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ps-tour__marker.is-left .ps-tour__label { left: auto; right: 13px; }
+/* a city with several walks: their number after its name; clicking the marker lists them */
+.ps-tour__count {
+  margin-left: 0.5em;
+  padding-left: 0.5em;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.92em;
+}
+.ps-tour__menu {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  background: rgba(10, 12, 18, 0.92);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+  cursor: default;
+}
+.ps-tour__menu[hidden] { display: none; }
+.ps-tour__menu button {
+  padding: 0.35rem 0.65rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #fff;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ps-tour__menu button:hover,
+.ps-tour__menu button:focus-visible { background: #2f6fd6; outline: 0; }
+@media (hover: none) { .ps-tour__menu button { padding: 0.55rem 0.75rem; } }
+/* cities that would overlap: one larger marker with their number (click: zoom in until they come apart) */
+.ps-tour__marker--group .ps-tour__dot {
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2f6fd6;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ps-tour__marker--group::before { left: -20px; top: -20px; width: 40px; height: 40px; }
+.ps-tour__marker--group:hover .ps-tour__dot,
+.ps-tour__marker--group:focus-visible .ps-tour__dot { background: #fff; color: #1b4fa8; }
+.ps-tour__zoom { position: absolute; right: 12px; bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+.ps-tour__zoom button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(22, 26, 36, 0.72);
+  color: #fff;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ps-tour__zoom button:hover { background: rgba(60, 70, 92, 0.85); }
+.ps-tour__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.85rem;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+.ps-tour.is-used .ps-tour__hint { opacity: 0; }
+.ps-tour__back {
+  display: none;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.5rem;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.ps-seq__stage:fullscreen .ps-tour__back { font-size: 1.25rem; padding: 0.3rem 0.9rem 0.3rem 0.7rem; }
+.ps-seq__stage:fullscreen .ps-tour__back svg { width: 24px; height: 24px; }
+.ps-tour__back:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.ps-tour__back:hover { background: rgba(0, 0, 0, 0.85); }
+.ps-tour__back svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.ps-seq__stage.is-video .ps-tour__back { display: inline-flex; }
+[data-tour-credit] a { color: inherit; }
+@media (max-width: 768px) {
+  .ps-seq--tour .ps-seq__thumb { --h: 66px; }
+  .ps-tour__hint { bottom: 8px; font-size: 0.72rem; }
+  .ps-tour__zoom { right: 8px; bottom: 8px; }
+  .ps-tour__zoom button { width: 30px; height: 30px; font-size: 1.05rem; }
+  .ps-tour__back { right: 8px; top: 8px; font-size: 0.8rem; }
+  .ps-seq--tour .ps-seq__stage.is-video .ps-seq__title { right: calc(14px + var(--tour-back, 70px)); }
+  .ps-tour__label { font-size: 0.7rem; padding: 0.05rem 0.4rem; top: -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-tour__dot::after { animation: none; opacity: 0; }
+}
+/* phones held upright: under the handle the button would meet the bar of controls, so it sits above the handle */
+@media (max-width: 440px) {
+  .ps-seq__stage.has-split:not(.is-pip) .ps-seq__pip { top: calc(50% - 42px); }
+}
+

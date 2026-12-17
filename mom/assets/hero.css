@@ -1,0 +1,471 @@
+/*
+ * Immersive full-screen video intro + sticky page navigation.
+ * Original code written for this page; no third-party code.
+ */
+.ps-hero {
+  --hero-accent: #578ddb;              /* Niantic Spatial project-page blue (style.css) */
+  --hero-glass: rgba(12, 14, 18, 0.55);
+  --hero-line: rgba(255, 255, 255, 0.18);
+  --hero-gutter: clamp(16px, 3vw, 40px);
+  --hero-p: 0;                         /* scroll progress through the intro, set by hero.js */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 420px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #000;
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.ps-hero__video,
+.ps-hero__still {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+  transform: translate3d(0, calc(var(--hero-p) * 18vh), 0) scale(calc(1 + var(--hero-p) * 0.04));
+  will-change: transform;
+}
+
+/* The held last frame of a "hold" clip, as a full-quality image over the video (same box, same transform). */
+.ps-hero__still {
+  z-index: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+.ps-hero.is-held .ps-hero__still { opacity: 1; }
+
+/* Portrait screens: show the whole 16:9 frame instead of a narrow crop. */
+@media (max-aspect-ratio: 1/1) {
+  .ps-hero__video, .ps-hero__still { object-fit: contain; object-position: 50% 30%; }   /* above the title block */
+  .ps-hero__loading, .ps-hero__bigplay { top: 30%; }                                       /* on the video */
+}
+
+.ps-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 12%),
+    linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.45) 28%, rgba(0, 0, 0, 0) 55%);
+}
+
+/* ---------- top row: home link + more research ---------- */
+.ps-hero__top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;          /* top-left stays clear: the videos' input-image inset sits there */
+  gap: 12px;
+  padding: calc(14px + env(safe-area-inset-top)) var(--hero-gutter) 14px;
+  transition: opacity 0.4s ease;
+}
+
+.ps-hero__home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+.ps-hero__home:hover { color: #fff; opacity: 0.85; }
+.ps-hero__home svg { width: 18px; height: 18px; fill: currentColor; }
+
+.ps-hero__more { position: relative; }
+.ps-hero__more summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 0.9rem;
+  user-select: none;
+}
+.ps-hero__more summary::-webkit-details-marker { display: none; }
+.ps-hero__more summary::after { content: " \25BE"; opacity: 0.8; }
+.ps-hero__more ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  min-width: 220px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--hero-line);
+  border-radius: 14px;
+  background: rgba(12, 14, 18, 0.88);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.ps-hero__more a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+.ps-hero__more a:hover, .ps-hero__more a:focus-visible { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- title block ---------- */
+.ps-hero__title {                       /* centred in the upper middle, above the Earth's limb */
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  z-index: 2;
+  width: min(900px, calc(100% - 2 * var(--hero-gutter)));
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: calc(1 - var(--hero-p) * 1.6);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 22px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+.ps-hero__title-inner { transition: opacity 1.2s ease; }
+/* playing (class set by hero.js): hold the title for 1.5 s after the clip starts, then fade it out over 2.5 s */
+.ps-hero.is-rolling .ps-hero__title-inner { opacity: 0; transition: opacity 2.5s ease-in-out 1.5s; }
+.ps-hero__venue {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.28rem 0.75rem;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: none;
+}
+.ps-hero__name {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(2.6rem, 7.5vw, 5.6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.ps-hero__subtitle {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.05rem, 2.3vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.ps-hero__caption {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+  min-height: 1.3em;
+}
+
+/* ---------- bottom bar: clip tabs / scroll cue / buttons (no progress bar) ---------- */
+.ps-hero__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 0 var(--hero-gutter) calc(16px + env(safe-area-inset-bottom));
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.ps-hero__controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+/* each part keeps its own column: with one clip the tabs are hidden, with no buttons the pill is, and the scroll cue
+   must stay in the middle instead of moving into the first free column */
+.ps-hero__tabs { grid-column: 1; }
+.ps-hero__scroll { grid-column: 2; }
+.ps-hero__buttons { grid-column: 3; }
+
+.ps-hero__pill {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--hero-line);
+  border-radius: 999px;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ps-hero__tabs {
+  justify-self: start;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ps-hero__tabs::-webkit-scrollbar { display: none; }
+.ps-hero__tabs[hidden] { display: none; }
+.ps-hero__tab {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ps-hero__tab:hover { color: #fff; background: rgba(255, 255, 255, 0.12); }
+.ps-hero__tab[aria-selected="true"] { background: #fff; color: #111; }
+
+.ps-hero__buttons { justify-self: end; }
+.ps-hero__buttons[hidden] { display: none; }
+.ps-hero__btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 36px;
+  height: 34px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ps-hero__btn[hidden] { display: none; }
+.ps-hero__btn:hover { background: rgba(255, 255, 255, 0.14); }
+.ps-hero__btn[aria-pressed="true"] { background: var(--hero-accent); }
+.ps-hero__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.ps-hero__btn .icon-pause { display: none; }
+.ps-hero__btn.is-playing .icon-pause { display: inline; }
+.ps-hero__btn.is-playing .icon-play { display: none; }
+
+.ps-hero__scroll {
+  justify-self: center;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #fff;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.9;
+}
+.ps-hero__scroll:hover { color: #fff; opacity: 1; }
+.ps-hero__scroll svg { width: 22px; height: 22px; fill: currentColor; animation: ps-hero-bob 1.8s ease-in-out infinite; }
+@keyframes ps-hero-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+.ps-hero :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- states ---------- */
+.ps-hero__loading {
+  position: absolute;
+  left: 50%;
+  top: 68%;                              /* below the centred title */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  transform: translate(-50%, -50%);
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.ps-hero.is-loading .ps-hero__loading { opacity: 1; transition-delay: 0.3s; }  /* no flash on fast loads */
+.ps-hero__spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ps-hero-spin 0.9s linear infinite;
+}
+@keyframes ps-hero-spin { to { transform: rotate(360deg); } }
+
+.ps-hero__bigplay {
+  position: absolute;
+  left: 50%;
+  top: 68%;                              /* below the centred title */
+  z-index: 3;
+  width: 78px;
+  height: 78px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--hero-line);
+  border-radius: 50%;
+  background: var(--hero-glass);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  cursor: pointer;
+}
+.ps-hero__bigplay[hidden] { display: none; }
+.ps-hero__bigplay svg { width: 30px; height: 30px; fill: currentColor; margin-left: 4px; }
+
+.ps-hero.is-idle { cursor: none; }
+.ps-hero.is-idle .ps-hero__bar,
+.ps-hero.is-idle .ps-hero__top { opacity: 0; pointer-events: none; }
+.ps-hero.is-idle .ps-hero__bar { transform: translateY(8px); }
+.ps-hero.is-fullscreen .ps-hero__scroll { visibility: hidden; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  .ps-hero__controls { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .ps-hero__tabs, .ps-hero__buttons { grid-column: auto; justify-self: stretch; justify-content: center; }
+  .ps-hero__tabs { justify-content: flex-start; }
+  .ps-hero__scroll { display: none; }
+  .ps-hero__title { top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); transform: translateX(-50%); }
+  .ps-hero__btn { padding: 0 0.55rem; }
+  .ps-hero__btn [data-label] { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-hero__video, .ps-hero__still { transform: none; }
+  .ps-hero__still { transition: none; }
+  .ps-hero__scroll svg, .ps-hero__spinner { animation: none; }
+  .ps-hero__bar, .ps-hero__top, .ps-hero__title-inner { transition: none; }
+}
+
+/* ---------- sticky page navigation, shown once the intro is scrolled past ---------- */
+.ps-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1030;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  height: 52px;
+  padding: 0 var(--hero-gutter, 24px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+}
+body.hero-passed .ps-nav { transform: none; }
+.ps-nav__brand { font-weight: 800; color: #111; text-decoration: none; letter-spacing: -0.01em; }
+.ps-nav__links { display: flex; gap: 1rem; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.ps-nav__links::-webkit-scrollbar { display: none; }
+.ps-nav__links a { color: #444; text-decoration: none; font-size: 0.95rem; }
+.ps-nav__links a:hover { color: var(--accent, #578ddb); }
+/* dark or light page, at the right of the bar: both modes named, a pill that slides under the page's mode
+   (white on the light page, the colours of the horizon on the dark one: the gradient fades in over the white).
+   Script in index.html; the dark colours of this button in assets/dark.css. */
+.ps-nav__theme {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  flex: none;
+  margin-left: auto;
+  padding: 3px;
+  border: 1px solid #cfd5de;
+  border-radius: 999px;
+  background: #e9ecf1;
+  cursor: pointer;
+}
+.ps-nav__theme::before, .ps-nav__theme::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.55s ease, box-shadow 0.55s ease;
+}
+.ps-nav__theme::before { background: #fff; box-shadow: 0 1px 3px rgba(16, 24, 40, 0.2); }
+.ps-nav__theme::after {
+  background: linear-gradient(90deg, #7cc4ff 0%, #8bb0ff 25%, #c3a3ff 50%, #eeb0d8 75%, #f7c4ae 100%);
+  opacity: 0;
+}
+.ps-nav__mode {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #5b6573;
+  white-space: nowrap;
+  transition: color 0.55s ease;
+}
+.ps-nav__mode svg { flex: none; width: 17px; height: 17px; }
+.ps-nav__mode .icon-sun { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.ps-nav__mode .icon-moon { fill: currentColor; }
+.ps-nav__mode--light { color: #111; }
+.ps-nav__mode--light svg { color: #d98a00; transition: color 0.55s ease; }
+.ps-nav__theme:hover .ps-nav__mode--dark { color: #111; }
+.ps-nav__theme:focus-visible { outline: 2px solid var(--accent, #578ddb); outline-offset: 2px; }
+@media (max-width: 420px) { .ps-nav__mode { gap: 5px; padding: 0 9px; font-size: 0.82rem; } }
+
+/* the switch between the two pages (script in index.html): the new page spreads from the toggle over the old one as
+   a widening circle (View Transitions), its edge glowing like the edge of a planet: the colours of the horizon when
+   the night comes, warm light when the day comes (that colour in assets/dark.css). The glow is a ring drawn just
+   inside the circle by .ps-theme-sweep, whose radius --sweep-r grows with the circle. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@property --sweep-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.ps-theme-sweep {
+  --sweep-glow: 255, 196, 120;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--sweep-x) var(--sweep-y),
+    transparent calc(var(--sweep-r) - 160px),
+    rgba(var(--sweep-glow), 0.18) calc(var(--sweep-r) - 60px),
+    rgba(var(--sweep-glow), 0.6) calc(var(--sweep-r) - 8px),
+    rgba(255, 255, 255, 0.95) calc(var(--sweep-r) - 1.5px),
+    rgba(255, 255, 255, 0.95) var(--sweep-r),
+    transparent calc(var(--sweep-r) + 1px));
+}
+/* browsers without View Transitions: the colours fade for a moment instead */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after {
+  transition: background-color 0.6s ease, color 0.6s ease, border-color 0.6s ease, fill 0.6s ease,
+    transform 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.55s ease !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-nav { transition: none; }
+  .ps-nav__theme::before, .ps-nav__theme::after, .ps-nav__mode, .ps-nav__mode svg { transition: none; }
+}
+
+/* the page's paragraph style (style.css: justified, 1.2em) does not apply inside the intro (title is centred) */
+.ps-hero p { text-align: inherit; }

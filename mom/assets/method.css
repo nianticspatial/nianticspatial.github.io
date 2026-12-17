@@ -1,0 +1,114 @@
+/* Method section: tabs Model / Pseudo ground truth / Large-scale mapping (assets/method.js) */
+
+/* the tabs: a segmented switch, a pill (.ps-tabs__ind, placed by method.js with --ix/--iy/--iw/--ih) slides under
+   the open part; the part fades in when it changes */
+.ps-ftabs { position: relative; display: flex; justify-content: center; margin-top: 2.2rem; }
+.ps-ftab { position: relative; z-index: 1; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: color 0.25s, opacity 0.25s; }
+.ps-ftab:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+.ps-tabs__ind {
+  position: absolute; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0);
+  transform: translate(var(--ix, 0), var(--iy, 0));
+  pointer-events: none;
+  transition: transform 0.38s cubic-bezier(0.3, 0.7, 0.2, 1), width 0.38s cubic-bezier(0.3, 0.7, 0.2, 1), height 0.38s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.ps-tabs--still .ps-tabs__ind { transition: none; }
+@keyframes ps-ov-in { from { opacity: 0; } to { opacity: 1; } }
+.ps-fpanel { margin-top: 1.8rem; }
+.ps-fpanel:not([hidden]) { animation: ps-ov-in 0.3s ease; }
+@media (prefers-reduced-motion: reduce) { .ps-fpanel:not([hidden]) { animation: none; } .ps-tabs__ind { transition: none; } }
+.ps-fpanel > .ps-figure:first-child, .ps-fpanel > .ps-pair:first-child { margin-top: 0; }
+
+.ps-ov-tabs .ps-ftabs { width: fit-content; margin-left: auto; margin-right: auto; padding: 4px; border: 1px solid rgba(31, 88, 184, 0.16); border-radius: 999px; background: rgba(31, 88, 184, 0.05); }
+.ps-ov-tabs .ps-ftab { padding: 0.55rem 1.4rem; border-radius: 999px; font-size: 0.98rem; font-weight: 500; color: #5f6b7a; }
+.ps-ov-tabs .ps-ftab:hover { color: #1b2a45; }
+.ps-ov-tabs .ps-ftab[aria-selected="true"] { color: #fff; }
+.ps-ov-tabs .ps-tabs__ind { border-radius: 999px; background: var(--accent-dark); box-shadow: 0 2px 10px rgba(31, 88, 184, 0.28); }
+.theme-dark .ps-ov-tabs .ps-ftabs { border-color: var(--sp-line); background: rgba(255, 255, 255, 0.03); }
+.theme-dark .ps-ov-tabs .ps-ftab { color: var(--sp-muted); }
+.theme-dark .ps-ov-tabs .ps-ftab:hover { color: #fff; }
+.theme-dark .ps-ov-tabs .ps-ftab[aria-selected="true"] { color: #01071d; }
+.theme-dark .ps-ov-tabs .ps-tabs__ind { background: #fff; box-shadow: 0 0 18px rgba(139, 176, 255, 0.45); }
+@media (max-width: 768px) {
+  .ps-ov-tabs .ps-ftab { padding: 0.5rem 0.75rem; font-size: 0.85rem; }
+}
+
+/* the text under a figure */
+.ps-short { margin: 0.8rem 0 0; }
+
+/* GPS / pseudo GT as two pictures side by side (one over the other on phones), each named above it */
+.ps-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1rem; width: 85%; margin: 20px auto 0; }
+.ps-pair figure { margin: 0; }
+@media (max-width: 576px) { .ps-pair { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .ps-pair { width: 100%; } }
+.ps-pair figcaption { margin-bottom: 0.3rem; font-size: 1rem; font-weight: 600; text-align: center; }
+.ps-pair img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ps-c-gps { color: #d0312d; }
+.ps-c-pgt { color: #1a73e8; }
+.theme-dark .ps-c-gps { color: #ff6b5e; }
+.theme-dark .ps-c-pgt { color: #6ea8ff; }
+
+/* the model figure in two versions: method.png on the light page, a transparent copy with recoloured lines and text
+   (method_dark.webp) on the dark page. Both sit in one grid cell, so the box is the same in both modes. */
+.ps-themed { display: grid; }
+.ps-themed > img { grid-area: 1 / 1; }
+html:not(.theme-dark) .ps-dark-only, .theme-dark .ps-light-only { visibility: hidden; }
+.theme-dark .ps-figure:not(.ps-figure--teaser) img.ps-dark-only { background: none; }
+
+/* large-scale mapping figure, inline SVG written by tools/mapfig/mapfig.py: Local Submap Reconstruction | Global Submap
+   Localization side by side (column widths = the two viewBox widths, so both draw at one scale), stacked on phones;
+   colours per theme; the right half switches between sequences (tabs under it) */
+.ps-mapfig {
+  display: grid; grid-template-columns: 470fr 480fr; column-gap: 3.5rem; margin: 0 0 1.75rem;
+  --mf-ink: #1d2433; --mf-muted: #5f6b7a; --mf-line: rgba(31, 88, 184, 0.22); --mf-ego: #d9772b; --mf-map: #1a73e8;
+  --mf-c0: #1f9e8f; --mf-c1: #7b5cd6; --mf-c2: #c2549a;
+}
+.theme-dark .ps-mapfig {
+  --mf-ink: rgba(236, 240, 255, 0.92); --mf-muted: rgba(196, 206, 238, 0.62); --mf-line: rgba(139, 176, 255, 0.24);
+  --mf-ego: #f4a46a; --mf-map: #6ea8ff; --mf-c0: #7fd1c7; --mf-c1: #c3a3ff; --mf-c2: #eeb0d8;
+}
+.ps-mapfig__half { position: relative; min-width: 0; }
+.ps-mapfig__half + .ps-mapfig__half::before {
+  content: ""; position: absolute; left: -1.75rem; top: 0.25rem; bottom: 0.5rem; border-left: 1px solid var(--mf-line);
+}
+@media (max-width: 576px) {
+  .ps-mapfig { grid-template-columns: 1fr; row-gap: 2.5rem; }
+  .ps-mapfig__half + .ps-mapfig__half::before { left: 0; right: 0; top: -1.25rem; bottom: auto; border-left: 0; border-top: 1px solid var(--mf-line); }
+  .ps-mapfig .ps-mapfig__tabs { gap: 4px; }
+  .ps-mapfig .ps-mapfig__tab { padding: 0.2rem 0.55rem; font-size: 0.74rem; }
+}
+.ps-mapfig svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.ps-mapfig .mf-ink { fill: var(--mf-ink); }
+.ps-mapfig .mf-muted { fill: var(--mf-muted); }
+.ps-mapfig .mf-title { font-size: 17px; font-weight: 600; }
+.ps-mapfig .mf-sm { font-size: 13px; }
+
+.ps-mapfig .mf-f-ego { fill: var(--mf-ego); }
+.ps-mapfig .mf-f-map { fill: var(--mf-map); }
+.ps-mapfig .mf-f-c0 { fill: var(--mf-c0); }
+.ps-mapfig .mf-f-c1 { fill: var(--mf-c1); }
+.ps-mapfig .mf-f-c2 { fill: var(--mf-c2); }
+
+.ps-mapfig .c0 { --mf-c: var(--mf-c0); }
+.ps-mapfig .c1 { --mf-c: var(--mf-c1); }
+.ps-mapfig .c2 { --mf-c: var(--mf-c2); }
+.ps-mapfig .mf-bar { fill: var(--mf-c); fill-opacity: 0.16; stroke: var(--mf-c); stroke-width: 1.4; }
+.ps-mapfig .mf-link { fill: none; stroke: var(--mf-c); stroke-width: 1.6; }
+.ps-mapfig .mf-frame { fill: none; stroke: var(--mf-c); stroke-width: 2; }
+.ps-mapfig .mf-frame--node { stroke-width: 3; }
+.ps-mapfig .mf-ego { fill: none; stroke: var(--mf-ego); stroke-width: 2.2; }
+.ps-mapfig .mf-map { fill: none; stroke: var(--mf-map); stroke-width: 2; }
+.ps-mapfig .mf-null { stroke-dasharray: 4 4; }
+.ps-mapfig .mf-tile { fill: none; stroke: var(--mf-line); stroke-width: 1; }
+.ps-mapfig .mf-cross-halo { stroke: #fff; stroke-width: 4.2; stroke-linecap: round; }
+.ps-mapfig .mf-cross-tile { stroke: #1d2433; stroke-width: 1.9; stroke-linecap: round; }
+
+.ps-mapfig__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 0.9rem; }
+.ps-mapfig__tab {
+  padding: 0.2rem 0.8rem; border: 1px solid rgba(0, 0, 0, 0.15); border-radius: 999px; background: transparent;
+  color: inherit; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+}
+.ps-mapfig__tab:hover { border-color: var(--accent); }
+.ps-mapfig__tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ps-mapfig__tab[aria-selected="true"] { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+.theme-dark .ps-mapfig__tab { border-color: var(--sp-line); color: var(--sp-text); }
+.theme-dark .ps-mapfig__tab[aria-selected="true"] { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }

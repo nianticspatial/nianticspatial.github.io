@@ -1,0 +1,255 @@
+/* Dark mode of the page (the default; the toggle at the right of the section bar switches to the light page, which
+   is the page without this file's rules). Everything here applies only with the
+   class theme-dark on <html>, set before the page is drawn (script in the <head> of index.html).
+   Colours of the Niantic Spatial brand banner: a deep navy sky and the glow along the planet's edge, sky blue -
+   periwinkle - lavender - pink - peach (--horizon). The title in the colours of the horizon with an orbit round it, as
+   in the logo; the title block under a patch of sky that ends on the edge of a planet; a glowing line of the horizon
+   under each section heading. The pictures (line, planet, orbit) are SVGs written into this file (data URLs), the
+   stars are small radial gradients. This file sets colours and decoration only: every box (sizes, margins, padding,
+   fonts) is the same in both modes and lives in style.css / hero.css, so the page does not move when the mode
+   changes. One exception:
+   the title block's bottom padding is shorter on the light page (style.css); the theme switch scrolls by the
+   difference. */
+html.theme-dark {
+  color-scheme: dark;
+  --horizon: linear-gradient(90deg, #7cc4ff 0%, #8bb0ff 25%, #c3a3ff 50%, #eeb0d8 75%, #f7c4ae 100%);
+  --accent: #8bb0ff;
+  --accent-dark: #6d63f2;
+  --sp-bg: #01071d;
+  --sp-panel: #081035;
+  --sp-line: rgba(139, 176, 255, 0.16);
+  --sp-text: rgba(236, 240, 255, 0.92);
+  --sp-muted: rgba(196, 206, 238, 0.6);
+  /* the sky and the planet of the title block reach the window's edges, without a sideways scrollbar (on <html>: the
+     same on <main> made the page jump when the window changed height) */
+  overflow-x: clip;
+}
+
+.theme-dark body {
+  background: var(--sp-bg);
+  color: var(--sp-text);
+}
+
+.theme-dark h1, .theme-dark h2, .theme-dark h3, .theme-dark h4 { color: #fff; }
+.theme-dark p { color: rgba(226, 232, 255, 0.82); }
+/* links in the accent; not in the intro, which is the same in both modes (white) */
+.theme-dark a:where(:not(.ps-hero *)) { color: var(--accent); }
+
+/* the line under each section heading: a glowing horizon (its box, 14 px, is set in style.css for both modes) */
+.theme-dark hr {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 14' preserveAspectRatio='none'%3E %3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%237cc4ff' stop-opacity='0'/%3E%3Cstop offset='0.100' stop-color='%237cc4ff'/%3E%3Cstop offset='0.300' stop-color='%238bb0ff'/%3E%3Cstop offset='0.500' stop-color='%23c3a3ff'/%3E%3Cstop offset='0.700' stop-color='%23eeb0d8'/%3E%3Cstop offset='0.900' stop-color='%23f7c4ae'/%3E%3Cstop offset='1' stop-color='%23f7c4ae' stop-opacity='0'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-5%25' y='-300%25' width='110%25' height='700%25'%3E%3CfeGaussianBlur stdDeviation='3'/%3E%3C/filter%3E%3C/defs%3E %3Crect x='0' y='5' width='1000' height='4' fill='url(%23g)' filter='url(%23b)'/%3E %3Crect x='0' y='6' width='1000' height='2' fill='url(%23g)'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  opacity: 1;
+}
+
+/* section bar */
+.theme-dark .ps-nav {
+  border-bottom-color: rgba(139, 176, 255, 0.12);
+  background: rgba(1, 7, 29, 0.78);
+  backdrop-filter: saturate(140%) blur(12px);
+  -webkit-backdrop-filter: saturate(140%) blur(12px);
+}
+.theme-dark .ps-nav__brand {
+  background: var(--horizon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.theme-dark .ps-nav__links a { color: var(--sp-muted); }
+.theme-dark .ps-nav__links a:hover { color: #fff; }
+.theme-dark .ps-nav__theme { border-color: rgba(139, 176, 255, 0.35); background: rgba(139, 176, 255, 0.12); }
+.theme-dark .ps-nav__theme::before, .theme-dark .ps-nav__theme::after { transform: translateX(100%); }
+.theme-dark .ps-nav__theme::before { box-shadow: 0 0 14px rgba(150, 128, 255, 0.45); }
+.theme-dark .ps-nav__theme::after { opacity: 1; }
+.theme-dark .ps-nav__mode { color: rgba(214, 222, 248, 0.75); }
+.theme-dark .ps-nav__mode--light svg { color: inherit; }
+.theme-dark .ps-nav__mode--dark { color: #0b1033; }
+.theme-dark .ps-nav__theme:hover .ps-nav__mode--light { color: #fff; }
+.theme-dark .ps-nav__theme:hover .ps-nav__mode--dark { color: #0b1033; }
+/* the edge of the night as it spreads over the page (see .ps-theme-sweep in hero.css): lavender */
+.theme-dark .ps-theme-sweep { --sweep-glow: 176, 150, 255; }
+
+/* title block: a patch of sky (stars and a faint nebula) behind it, ending on the edge of a planet */
+.theme-dark main > .container:first-child { position: relative; isolation: isolate; }
+.theme-dark main > .container:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -1rem;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(circle 1px at 93.9% 39.1%, rgba(255, 255, 255, 0.39) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 10.2% 56.8%, rgba(236, 214, 255, 0.48) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 43.5% 8.6%, rgba(255, 255, 255, 0.68) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 82.0% 13.6%, rgba(255, 255, 255, 0.73) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 93.9% 56.2%, rgba(210, 222, 255, 0.38) 0, transparent 100%),
+    radial-gradient(circle 1px at 5.6% 82.7%, rgba(210, 222, 255, 0.60) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 12.5% 31.0%, rgba(236, 214, 255, 0.46) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 57.0% 19.7%, rgba(255, 255, 255, 0.68) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 56.3% 60.2%, rgba(210, 222, 255, 0.76) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 77.2% 45.8%, rgba(210, 222, 255, 0.57) 0, transparent 100%),
+    radial-gradient(circle 1px at 78.8% 67.7%, rgba(255, 255, 255, 0.40) 0, transparent 100%),
+    radial-gradient(circle 1px at 52.5% 84.3%, rgba(236, 214, 255, 0.62) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 97.1% 13.1%, rgba(210, 222, 255, 0.45) 0, transparent 100%),
+    radial-gradient(circle 1px at 15.9% 48.0%, rgba(255, 255, 255, 0.93) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 75.9% 55.9%, rgba(210, 222, 255, 0.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 59.2% 56.5%, rgba(210, 222, 255, 0.39) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 93.6% 46.6%, rgba(236, 214, 255, 0.39) 0, transparent 100%),
+    radial-gradient(circle 2px at 69.7% 62.8%, rgba(236, 214, 255, 0.84) 0, transparent 100%),
+    radial-gradient(circle 1px at 71.2% 85.4%, rgba(210, 222, 255, 0.36) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 35.8% 59.4%, rgba(210, 222, 255, 0.39) 0, transparent 100%),
+    radial-gradient(circle 1px at 13.7% 25.3%, rgba(210, 222, 255, 0.90) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 8.9% 44.2%, rgba(236, 214, 255, 0.52) 0, transparent 100%),
+    radial-gradient(circle 1px at 81.3% 83.2%, rgba(210, 222, 255, 0.77) 0, transparent 100%),
+    radial-gradient(circle 1px at 67.9% 37.8%, rgba(255, 255, 255, 0.44) 0, transparent 100%),
+    radial-gradient(circle 1px at 15.8% 63.9%, rgba(255, 255, 255, 0.64) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 18.9% 28.5%, rgba(255, 255, 255, 0.60) 0, transparent 100%),
+    radial-gradient(circle 1px at 60.8% 31.9%, rgba(255, 255, 255, 0.76) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 94.1% 63.6%, rgba(236, 214, 255, 0.38) 0, transparent 100%),
+    radial-gradient(circle 2px at 79.2% 38.9%, rgba(210, 222, 255, 0.59) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 63.2% 7.9%, rgba(255, 255, 255, 0.94) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 16.9% 34.0%, rgba(255, 255, 255, 0.41) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 15.8% 11.5%, rgba(210, 222, 255, 0.72) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 86.7% 59.7%, rgba(255, 255, 255, 0.73) 0, transparent 100%),
+    radial-gradient(circle 1px at 60.0% 46.6%, rgba(255, 255, 255, 0.86) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 48.1% 31.3%, rgba(255, 255, 255, 0.41) 0, transparent 100%),
+    radial-gradient(circle 1px at 73.6% 47.0%, rgba(236, 214, 255, 0.45) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 21.1% 91.5%, rgba(210, 222, 255, 0.44) 0, transparent 100%),
+    radial-gradient(circle 1.5px at 90.6% 73.3%, rgba(210, 222, 255, 0.94) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 69.2% 26.5%, rgba(210, 222, 255, 0.89) 0, transparent 100%),
+    radial-gradient(circle 1px at 76.6% 52.1%, rgba(236, 214, 255, 0.55) 0, transparent 100%),
+    radial-gradient(circle 1px at 61.1% 76.1%, rgba(255, 255, 255, 0.83) 0, transparent 100%),
+    radial-gradient(circle 1.2px at 73.5% 23.3%, rgba(236, 214, 255, 0.65) 0, transparent 100%),
+    radial-gradient(circle 2px at 3.8% 4.6%, rgba(210, 222, 255, 0.63) 0, transparent 100%),
+    radial-gradient(circle 1px at 68.9% 91.9%, rgba(210, 222, 255, 0.84) 0, transparent 100%),
+    radial-gradient(circle 2px at 97.8% 91.8%, rgba(210, 222, 255, 0.40) 0, transparent 100%),
+    radial-gradient(circle 0.8px at 23.2% 20.5%, rgba(255, 255, 255, 0.64) 0, transparent 100%),
+    radial-gradient(ellipse 34% 46% at 50% 26%, rgba(118, 96, 255, 0.24), transparent 70%),
+    radial-gradient(ellipse 28% 40% at 30% 46%, rgba(70, 140, 255, 0.14), transparent 70%),
+    radial-gradient(ellipse 30% 40% at 70% 40%, rgba(236, 132, 210, 0.12), transparent 70%);
+  pointer-events: none;
+}
+.theme-dark main > .container:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  height: 120px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 120' preserveAspectRatio='none'%3E %3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%237cc4ff' stop-opacity='0'/%3E%3Cstop offset='0.020' stop-color='%237cc4ff'/%3E%3Cstop offset='0.260' stop-color='%238bb0ff'/%3E%3Cstop offset='0.500' stop-color='%23c3a3ff'/%3E%3Cstop offset='0.740' stop-color='%23eeb0d8'/%3E%3Cstop offset='0.980' stop-color='%23f7c4ae'/%3E%3Cstop offset='1' stop-color='%23f7c4ae' stop-opacity='0'/%3E%3C/linearGradient%3E %3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%238b7cff' stop-opacity='.2'/%3E %3Cstop offset='.4' stop-color='%238b7cff' stop-opacity='0'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-5%25' y='-50%25' width='110%25' height='200%25'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E %3Cpath d='M-60 120 Q500 6 1060 120' fill='none' stroke='url(%23g)' stroke-width='14' filter='url(%23b)' vector-effect='non-scaling-stroke'/%3E %3Cpath d='M-60 120 Q500 6 1060 120 L1060 130 L-60 130 Z' fill='%2301071d'/%3E %3Cpath d='M-60 120 Q500 6 1060 120 L1060 130 L-60 130 Z' fill='url(%23a)'/%3E %3Cpath d='M-60 120 Q500 6 1060 120' fill='none' stroke='url(%23g)' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+/* the name in the colours of the horizon, with a soft glow */
+.theme-dark .ps-title-name {
+  background: var(--horizon);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 26px rgba(150, 128, 255, 0.45));
+}
+/* an orbit round the name (behind it), as in the logo */
+.theme-dark main > .container:first-child > .row:first-child { position: relative; }
+.theme-dark main > .container:first-child > .row:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(3rem - clamp(3rem, 9vw, 4.75rem) * 0.5);
+  left: 50%;
+  width: calc(clamp(3rem, 9vw, 4.75rem) * 5);
+  height: calc(clamp(3rem, 9vw, 4.75rem) * 2);
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160'%3E %3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%237cc4ff'/%3E%3Cstop offset='.25' stop-color='%238bb0ff'/%3E%3Cstop offset='.5' stop-color='%23c3a3ff'/%3E%3Cstop offset='.75' stop-color='%23eeb0d8'/%3E%3Cstop offset='1' stop-color='%23f7c4ae'/%3E%3C/linearGradient%3E %3Cfilter id='b' x='-20%25' y='-40%25' width='140%25' height='180%25'%3E%3CfeGaussianBlur stdDeviation='2.5'/%3E%3C/filter%3E%3C/defs%3E %3Cg transform='rotate(-8 200 80)'%3E %3Cellipse cx='200' cy='80' rx='186' ry='34' fill='none' stroke='url(%23g)' stroke-width='4' filter='url(%23b)' opacity='.7'/%3E %3Cellipse cx='200' cy='80' rx='186' ry='34' fill='none' stroke='url(%23g)' stroke-width='1.6'/%3E %3Ccircle cx='368.6' cy='94.4' r='9' fill='%23eeb0d8' filter='url(%23b)' opacity='.8'/%3E %3Ccircle cx='368.6' cy='94.4' r='4.2' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.theme-dark main h4 a { color: #fff; }
+.theme-dark main h4 a:hover { color: var(--accent); }
+.theme-dark main small, .theme-dark main nobr { color: var(--sp-muted); }
+.theme-dark main h4 nobr { color: inherit; }
+
+/* Paper / Code / BibTeX: pill buttons in navy (the pill's box is in style.css, the same in both modes); under the
+   pointer (or keyboard focus) a pill fills with the colours of the horizon (a layer behind the text that fades in: a
+   gradient itself cannot fade) */
+.theme-dark .ps-links a {
+  border-color: rgba(139, 176, 255, 0.24);
+  background: rgba(139, 176, 255, 0.1);
+  color: #fff;
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.theme-dark .ps-links a::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--horizon);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.theme-dark .ps-links a:hover, .theme-dark .ps-links a:focus-visible {
+  border-color: transparent;
+  background: rgba(139, 176, 255, 0.1);
+  color: #0b1033;
+  box-shadow: 0 0 22px rgba(170, 150, 255, 0.55);
+}
+.theme-dark .ps-links a:hover::before, .theme-dark .ps-links a:focus-visible::before { opacity: 1; }
+
+/* figures: rounded panels; the method figure has a white ground, so it keeps one, with room around it */
+.theme-dark .ps-figure img { border-radius: 10px; }
+/* the teaser's 3D view keeps the picture's round corners (not in full screen) */
+
+.theme-dark .ps-figure:not(.ps-figure--teaser) img { background: #fff; }
+
+/* TL;DR keywords: online in orchid, then the four colours of the horizon, left to right */
+.theme-dark .ps-kw--online  { color: #e3a6f0; background-image: linear-gradient(rgba(227, 166, 240, 0.24), rgba(227, 166, 240, 0.24)); }
+.theme-dark .ps-kw--scale   { color: #7cc4ff; background-image: linear-gradient(rgba(124, 196, 255, 0.24), rgba(124, 196, 255, 0.24)); }
+.theme-dark .ps-kw--gravity { color: #b9a2ff; background-image: linear-gradient(rgba(185, 162, 255, 0.24), rgba(185, 162, 255, 0.24)); }
+.theme-dark .ps-kw--metric  { color: #f3a5d0; background-image: linear-gradient(rgba(243, 165, 208, 0.22), rgba(243, 165, 208, 0.22)); }
+.theme-dark .ps-kw--geo     { color: #f9bf9e; background-image: linear-gradient(rgba(249, 191, 158, 0.22), rgba(249, 191, 158, 0.22)); }
+/* the world tour's statement: its own colours, apart from the TL;DR's */
+.theme-dark .ps-kw--cities  { color: #86dcea; background-image: linear-gradient(rgba(134, 220, 234, 0.24), rgba(134, 220, 234, 0.24)); }
+.theme-dark .ps-kw--hours   { color: #8ee6be; background-image: linear-gradient(rgba(142, 230, 190, 0.24), rgba(142, 230, 190, 0.24)); }
+.theme-dark .ps-kw--frames  { color: #f6d37e; background-image: linear-gradient(rgba(246, 211, 126, 0.22), rgba(246, 211, 126, 0.22)); }
+.theme-dark .ps-kw--metres  { color: #ff9c8f; background-image: linear-gradient(rgba(255, 156, 143, 0.22), rgba(255, 156, 143, 0.22)); }
+.theme-dark .ps-tldr > b:not(.ps-kw) { color: #fff; }
+
+/* sequence viewers: navy before a video arrives, the selected thumbnail in the violet of the palette */
+.theme-dark .ps-seq__stage { background: #060c28; }
+.theme-dark .ps-seq__thumb.is-active { box-shadow: 0 0 0 2px var(--sp-bg), 0 0 0 5px var(--accent-dark); }
+.theme-dark .ps-seq__hint { color: var(--sp-muted); }
+
+/* the cities of the tour: a navy card with a hairline, navy tabs */
+.theme-dark .ps-tour__cities {
+  border-color: var(--sp-line);
+  background: var(--sp-panel);
+}
+.theme-dark .ps-tour__arrow {
+  border-color: rgba(139, 176, 255, 0.22);
+  background: #0d1642;
+  color: rgba(226, 232, 255, 0.75);
+  box-shadow: none;
+}
+.theme-dark .ps-tour__arrow:hover:not([aria-disabled="true"]) { color: #fff; border-color: var(--accent); }
+.theme-dark .ps-tour__arrow[aria-disabled="true"] { color: rgba(226, 232, 255, 0.35); }
+
+/* BibTeX */
+.theme-dark .card {
+  border-color: var(--sp-line);
+  border-radius: 10px;
+  background: var(--sp-panel);
+  color: var(--sp-text);
+}
+.theme-dark .card pre { color: rgba(226, 232, 255, 0.86); }
+.theme-dark .card .btn-secondary {
+  border: 1px solid rgba(139, 176, 255, 0.24);
+  border-radius: 999px;
+  background: rgba(139, 176, 255, 0.12);
+  color: #fff;
+}
+.theme-dark .card .btn-secondary:hover { background: rgba(139, 176, 255, 0.22); }
+
+.theme-dark footer p, .theme-dark footer a { color: var(--sp-muted); }
+.theme-dark footer a:hover { color: #fff; }

@@ -1,0 +1,1275 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <title>MoM: Metric World Mapping on Maps</title>
+  <meta name="description" content="MoM: Metric World Mapping on Maps">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+  <meta charset="utf-8">
+
+  <meta property="og:title" content="MoM: Metric World Mapping on Maps">
+  <meta property="og:description"
+    content="Gravity-aligned, metric-scale, geo-referenced dense 3D mapping from monocular video and 2D street maps.">
+  <meta property="og:image" content="https://nianticspatial.github.io/mom/assets/video/teaser_poster.jpg">
+  <meta property="og:url" content="https://nianticspatial.github.io/mom/">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MoM: Metric World Mapping on Maps">
+  <meta name="twitter:description"
+    content="Gravity-aligned, metric-scale, geo-referenced dense 3D mapping from monocular video and 2D street maps.">
+  <meta name="twitter:image" content="https://nianticspatial.github.io/mom/assets/video/teaser_poster.jpg">
+
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+  <link href="style.css?v=309659bf" rel="stylesheet">
+  <link href="assets/hero.css?v=1c6cda73" rel="stylesheet">
+  <link href="assets/dark.css?v=d15487c0" rel="stylesheet">
+  <link href="assets/compare.css?v=43ab0ffd" rel="stylesheet">
+  <link href="assets/method.css?v=d942df01" rel="stylesheet">
+  <script>
+    try { if (localStorage.getItem('mom-theme') !== 'light') document.documentElement.classList.add('theme-dark'); }
+    catch (e) { document.documentElement.classList.add('theme-dark'); }
+  </script>
+  <script src="https://kit.fontawesome.com/746ee6bfa4.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+  <header class="ps-hero" data-hero data-hero-next="content" aria-label="Video introduction">
+    <video class="ps-hero__video" data-hero-video muted playsinline preload="auto"
+      poster="assets/video/teaser_v2_first.webp"></video>
+    <img class="ps-hero__still" data-hero-still alt="" aria-hidden="true">
+    <div class="ps-hero__shade" aria-hidden="true"></div>
+
+    <nav class="ps-hero__top" aria-label="Site">
+      <a class="ps-hero__home" href="https://www.nianticspatial.com/" aria-label="Niantic Spatial">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>
+        Niantic Spatial
+      </a>
+      <details class="ps-hero__more">
+        <summary>More research</summary>
+        <ul>
+          <li><a href="https://nianticspatial.github.io/autocompass/">AutoCompass</a></li>
+          <li><a href="https://nianticspatial.github.io/fastforward/">FastForward</a></li>
+          <li><a href="https://nianticspatial.github.io/scr-priors/">Scene Coordinate Reconstruction Priors</a></li>
+          <li><a href="https://nianticspatial.github.io/ace-g/">ACE-G</a></li>
+          <li><a href="https://nianticlabs.github.io/acezero/">ACE-Zero</a></li>
+        </ul>
+      </details>
+    </nav>
+
+    <div class="ps-hero__title">
+      <div class="ps-hero__title-inner">
+        <span class="ps-hero__venue">Preprint 2026</span> 
+        <h1 class="ps-hero__name">MoM</h1>
+        <p class="ps-hero__subtitle">Metric World Mapping on Maps</p>
+        <p class="ps-hero__caption" data-hero-caption aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="ps-hero__loading" role="status">
+      <span class="ps-hero__spinner" aria-hidden="true"></span>
+      <span>Loading…</span>
+    </div>
+
+    <button type="button" class="ps-hero__bigplay" data-hero-bigplay aria-label="Play video" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+    </button>
+
+    <div class="ps-hero__bar">
+      <div class="ps-hero__controls">
+        <div class="ps-hero__tabs ps-hero__pill" data-hero-tabs role="tablist" aria-label="Videos"></div>
+        <a class="ps-hero__scroll" data-hero-scroll href="#content">
+          Scroll down
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16.5 4.5 9l1.4-1.4 6.1 6.1 6.1-6.1L19.5 9z"/></svg>
+        </a>
+        <div class="ps-hero__buttons ps-hero__pill" data-hero-buttons>
+          <button type="button" class="ps-hero__btn" data-hero-play aria-label="Play">
+            <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zm8 0h4v15h-4z"/></svg>
+          </button>
+          <button type="button" class="ps-hero__btn" data-hero-input aria-pressed="false"
+            title="Show the input images (I)">Input</button>
+          <button type="button" class="ps-hero__btn" data-hero-hd aria-pressed="false"
+            title="1080p (H)">HD</button>
+          <button type="button" class="ps-hero__btn" data-hero-rate title="Playback speed">1.0x</button>
+          <button type="button" class="ps-hero__btn" data-hero-sound aria-pressed="false" title="Sound (M)" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+            <span data-label>Sound off</span>
+          </button>
+          <button type="button" class="ps-hero__btn" data-hero-fullscreen aria-label="Full screen" title="Full screen (F)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <script type="application/json" id="hero-clips">
+  [
+    {
+      "label": "Teaser",
+      "poster": "assets/video/teaser_v2_first.webp",
+      "main": {
+        "sd": [{ "src": "https://storage.googleapis.com/niantic-lon-static/research/mom/teaser_v2_720p.av1.mp4", "type": "video/mp4; codecs=av01.0.05M.10" },
+               { "src": "https://storage.googleapis.com/niantic-lon-static/research/mom/teaser_v2_720p.h264.mp4", "type": "video/mp4; codecs=avc1.64001f" }],
+        "hd": [{ "src": "https://storage.googleapis.com/niantic-lon-static/research/mom/teaser_v2_1080p.av1.mp4", "type": "video/mp4; codecs=av01.0.08M.10" },
+               { "src": "https://storage.googleapis.com/niantic-lon-static/research/mom/teaser_v2_1080p.h264.mp4", "type": "video/mp4; codecs=avc1.640028" }]
+      },
+      "controls": [],
+      "end": "hold"
+    }
+  ]
+  </script>
+
+  <nav class="ps-nav" aria-label="Sections">
+    <a class="ps-nav__brand" href="#">MoM</a>
+    <div class="ps-nav__links">
+      <a href="#tour">World tour</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#method">Method</a>
+      <a href="#mapping">Mapping</a>
+      <a href="#georef">Geo-referencing</a>
+      <a href="#citation">BibTeX</a>
+    </div>
+    <button type="button" class="ps-nav__theme" data-theme-toggle aria-label="Dark mode" aria-pressed="true">
+      <span class="ps-nav__mode ps-nav__mode--light"><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Light</span>
+      <span class="ps-nav__mode ps-nav__mode--dark"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg>Dark</span>
+    </button>
+  </nav>
+
+  <main id="content">
+    <div class="container" style="text-align:center; padding:2rem 15px">
+      <div class="row" style="text-align:center">
+        <h1 class="ps-title-name">MoM</h1>
+        <h1 style="margin-bottom:1.5rem;">Metric World Mapping on Maps</h1>
+        <h4 style="font-size:1.7em;">Preprint 2026</h4> 
+      </div>
+
+      <div class="row" style="text-align:center; margin-top:1rem;">
+        <div class="col-12">
+          <h4>
+            <a style="font-size:1.0em; text-decoration:none;" href="https://hengyiwang.github.io/">
+              <nobr>Hengyi Wang<sup>1,*</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://roym899.github.io/">
+              <nobr>Leonard Bruns<sup>2</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://scholar.google.com/citations?hl=en&amp;user=m_SPRGUAAAAJ">
+              <nobr>Axel Barroso-Laguna<sup>2</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://www.linkedin.com/in/alan-savio-paul">
+              <nobr>Alan Savio Paul<sup>2</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://chenusc11.github.io/">
+              <nobr>Shuai Chen<sup>2</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://scholar.google.it/citations?hl=en&amp;user=r7osSm0AAAAJ">
+              <nobr>Tommaso Cavallari<sup>2</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://www.robots.ox.ac.uk/~victor/">
+              <nobr>Victor Adrian Prisacariu<sup>2,3</sup></nobr>
+            </a> &emsp;
+            <a style="font-size:1.0em; text-decoration:none;" href="https://ebrach.github.io/">
+              <nobr>Eric Brachmann<sup>2</sup></nobr>
+            </a>
+          </h4>
+          <nobr><sup>1</sup>University College London</nobr>&nbsp;&nbsp;&nbsp;
+          <nobr><sup>2</sup>Niantic Spatial</nobr>&nbsp;&nbsp;&nbsp;
+          <nobr><sup>3</sup>University of Oxford</nobr>&nbsp;&nbsp;&nbsp;
+          <br>
+          <small><sup>*</sup>Work done during an internship at Niantic Spatial.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="max-width:1100px">
+      <div class="row ps-links justify-content-center text-center g-4" style="padding:1rem">
+        <div class="col-auto"><a href="https://storage.googleapis.com/niantic-lon-static/research/mom/mom.pdf" title="Paper"><i class="fa-solid fa-file-pdf fa-3x" aria-hidden="true"></i>Paper</a></div>
+        <div class="col-auto"><a href="#citation" title="BibTeX citation"><i class="fa fa-book fa-3x" aria-hidden="true"></i>BibTeX</a></div>
+      </div>
+    </div>
+
+    <div class="container">
+      <h3 id="tour" style="text-align:center;">Take a World Tour with MoM</h3>
+      <hr class="hr">
+      <div class="ps-seq ps-seq--tour" data-seq data-timelapse="32" data-distance="assets/video/tour/distance.json">
+        <div class="ps-seq__stage" data-split="50">
+          <div class="ps-seq__pane ps-seq__pane--a">
+            <video data-seq-video muted playsinline loop preload="none" poster="assets/video/tour/london.jpg"></video>
+          </div>
+          <div class="ps-seq__pane ps-seq__pane--b">
+            <video data-seq-video-b muted playsinline preload="none" tabindex="-1" aria-label="Top-down view"></video>
+          </div>
+          <div class="ps-seq__line" data-seq-line></div>
+          <button type="button" class="ps-seq__handle" data-seq-divider role="slider" aria-orientation="horizontal"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+            aria-label="Divider between the chase view (left) and the top-down view (right)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>
+          </button>
+          <div class="ps-seq__inset" data-seq-inset hidden>
+            <video muted playsinline preload="none" tabindex="-1" aria-label="Input video"></video>
+            <span class="ps-seq__name">Input</span>
+          </div>
+          <span class="ps-seq__title" data-seq-title></span>
+          <span class="ps-seq__clock" data-seq-clock aria-hidden="true"></span>
+          <div class="ps-seq__controls ps-seq__controls--ruler">
+            <button type="button" class="ps-seq__btn" data-seq-play aria-label="Pause">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <div class="ps-seq__seekbox">
+              <input type="range" class="ps-seq__seek" data-seq-seek min="0" max="1000" step="1" value="0"
+                aria-label="Position in the walk">
+              <div class="ps-seq__ruler" data-seq-ruler aria-hidden="true"></div>
+              <span class="ps-seq__at" data-seq-at aria-hidden="true"></span>
+            </div>
+            <span class="ps-seq__time" data-seq-time aria-hidden="true">0:00:00 / -:--:--</span>
+            <div class="ps-seq__speed" data-seq-speed>
+              <input type="range" class="ps-seq__rate" data-seq-rate-bar min="0.5" max="3" step="0.1" value="1"
+                aria-label="Playback speed">
+              <button type="button" class="ps-seq__btn ps-seq__btn--text" data-seq-rate
+                aria-label="Playback speed">32&times;</button>
+            </div>
+            <button type="button" class="ps-seq__btn" data-seq-full aria-label="Full screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg>
+            </button>
+          </div>
+          <button type="button" class="ps-tour__back" data-tour-back aria-label="Back to the globe">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+            World
+          </button>
+          <div class="ps-tour" data-tour data-tour-texture="assets/img/earth_night.jpg" data-lon="8" data-lat="36"
+            data-tour-texture-large="assets/img/earth_night_8k.jpg">
+            <canvas class="ps-tour__canvas" tabindex="0"
+              aria-label="The Earth. Drag to turn it; the markers are the cities with a video."></canvas>
+            <div class="ps-tour__markers" data-tour-markers></div>
+            <div class="ps-tour__zoom">
+              <button type="button" data-tour-zoom="1" aria-label="Zoom in">+</button>
+              <button type="button" data-tour-zoom="-1" aria-label="Zoom out">&minus;</button>
+            </div>
+            <p class="ps-tour__hint">Drag to turn the Earth, pinch to zoom, click a city to visit it</p>
+          </div>
+        </div>
+        <div class="ps-tour__cities">
+          <button type="button" class="ps-tour__arrow ps-tour__arrow--up" data-tour-rows="-1" aria-label="Show the cities above"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+        <div class="ps-seq__strip">
+          <div class="ps-seq__track" role="group" aria-label="Choose a city">
+            <button type="button" class="ps-seq__thumb" aria-pressed="true"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london.mp4" data-length="151.80" data-poster="assets/video/tour/london.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_top.mp4" data-top-poster="assets/video/tour/london_top.jpg"
+              data-title="London, South Bank" data-city="London" data-walk="South Bank" data-lat="51.5033" data-lon="-0.1196"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london.mp4" data-input-view="158 0 644 540" data-input-start="30"
+              data-credit="LONDON WALKS 4K (CC BY)" data-credit-url="https://youtu.be/xmHwT_q8eNA">
+              <img src="assets/video/tour/london_thumb.jpg" width="286" height="240" alt="London: input video" loading="lazy">
+              <span class="ps-seq__name">London 1</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_victoria.mp4" data-length="127.47" data-poster="assets/video/tour/london_victoria.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_victoria_top.mp4" data-top-poster="assets/video/tour/london_victoria_top.jpg"
+              data-title="London, Victoria to Westminster" data-city="London" data-walk="Victoria to Westminster" data-lat="51.4965" data-lon="-0.1427"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_victoria.mp4" data-input-view="158 0 644 540" data-input-start="25.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/14KzPBFTM20">
+              <img src="assets/video/tour/london_victoria_thumb.jpg" width="286" height="240" alt="London, Victoria to Westminster: input video" loading="lazy">
+              <span class="ps-seq__name">London 2</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_westminster.mp4" data-length="101.67" data-poster="assets/video/tour/london_westminster.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_westminster_top.mp4" data-top-poster="assets/video/tour/london_westminster_top.jpg"
+              data-title="London, Westminster to Piccadilly Circus" data-city="London" data-walk="Westminster to Piccadilly Circus" data-lat="51.4995" data-lon="-0.1290"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_westminster.mp4" data-input-view="158 0 644 540" data-input-start="44.8"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/BgMKsDwIDgQ">
+              <img src="assets/video/tour/london_westminster_thumb.jpg" width="286" height="240" alt="London, Westminster to Piccadilly Circus: input video" loading="lazy">
+              <span class="ps-seq__name">London 3</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_soho.mp4" data-length="103.27" data-poster="assets/video/tour/london_soho.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_soho_top.mp4" data-top-poster="assets/video/tour/london_soho_top.jpg"
+              data-title="London, Soho" data-city="London" data-walk="Soho" data-lat="51.5099" data-lon="-0.1345"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/london_soho.mp4" data-input-view="158 0 644 540" data-input-start="33.0"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/APYOQXiH1Fo">
+              <img src="assets/video/tour/london_soho_thumb.jpg" width="286" height="240" alt="London, Soho: input video" loading="lazy">
+              <span class="ps-seq__name">London 4</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/oxford.mp4" data-length="117.70" data-poster="assets/video/tour/oxford.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/oxford_top.mp4" data-top-poster="assets/video/tour/oxford_top.jpg"
+              data-title="Oxford" data-city="Oxford" data-lat="51.7516" data-lon="-1.2629"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/oxford.mp4" data-input-view="158 0 644 540" data-input-start="80.0"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/LZW_eu7rFgw">
+              <img src="assets/video/tour/oxford_thumb.jpg" width="286" height="240" alt="Oxford: input video" loading="lazy">
+              <span class="ps-seq__name">Oxford</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bath.mp4" data-length="97.57" data-poster="assets/video/tour/bath.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bath_top.mp4" data-top-poster="assets/video/tour/bath_top.jpg"
+              data-title="Bath" data-city="Bath" data-lat="51.3832" data-lon="-2.3573"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bath.mp4" data-input-view="158 0 644 540" data-input-start="89.8"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/R0-o7uybNpo">
+              <img src="assets/video/tour/bath_thumb.jpg" width="286" height="240" alt="Bath: input video" loading="lazy">
+              <span class="ps-seq__name">Bath</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/york.mp4" data-length="121.40" data-poster="assets/video/tour/york.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/york_top.mp4" data-top-poster="assets/video/tour/york_top.jpg"
+              data-title="York" data-city="York" data-lat="53.9629" data-lon="-1.0853"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/york.mp4" data-input-view="158 0 644 540" data-input-start="9.7"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/G0fWvIxy88A">
+              <img src="assets/video/tour/york_thumb.jpg" width="286" height="240" alt="York: input video" loading="lazy">
+              <span class="ps-seq__name">York</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/edinburgh.mp4" data-length="124.47" data-poster="assets/video/tour/edinburgh.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/edinburgh_top.mp4" data-top-poster="assets/video/tour/edinburgh_top.jpg"
+              data-title="Edinburgh" data-city="Edinburgh" data-lat="55.9487" data-lon="-3.1965"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/edinburgh.mp4" data-input-view="158 0 644 540" data-input-start="99.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/G5S9sjs6NiU">
+              <img src="assets/video/tour/edinburgh_thumb.jpg" width="286" height="240" alt="Edinburgh: input video" loading="lazy">
+              <span class="ps-seq__name">Edinburgh</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belfast.mp4" data-length="118.10" data-poster="assets/video/tour/belfast.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belfast_top.mp4" data-top-poster="assets/video/tour/belfast_top.jpg"
+              data-title="Belfast" data-city="Belfast" data-lat="54.5945" data-lon="-5.9345"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belfast.mp4" data-input-view="158 0 644 540" data-input-start="9.4"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/V5q8f_eluOg">
+              <img src="assets/video/tour/belfast_thumb.jpg" width="286" height="240" alt="Belfast: input video" loading="lazy">
+              <span class="ps-seq__name">Belfast</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/paris.mp4" data-length="89.13" data-poster="assets/video/tour/paris.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/paris_top.mp4" data-top-poster="assets/video/tour/paris_top.jpg"
+              data-title="Paris" data-city="Paris" data-lat="48.8583" data-lon="2.347"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/paris.mp4" data-input-view="158 0 644 540" data-input-start="74"
+              data-credit="walkingtourmedia (CC BY)" data-credit-url="https://youtu.be/2vgQoKXPtDs">
+              <img src="assets/video/tour/paris_thumb.jpg" width="286" height="240" alt="Paris: input video" loading="lazy">
+              <span class="ps-seq__name">Paris</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/strasbourg.mp4" data-length="118.40" data-poster="assets/video/tour/strasbourg.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/strasbourg_top.mp4" data-top-poster="assets/video/tour/strasbourg_top.jpg"
+              data-title="Strasbourg" data-city="Strasbourg" data-lat="48.5814" data-lon="7.7485"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/strasbourg.mp4" data-input-view="158 0 644 540" data-input-start="9.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/N_ilI3jhKBY">
+              <img src="assets/video/tour/strasbourg_thumb.jpg" width="286" height="240" alt="Strasbourg: input video" loading="lazy">
+              <span class="ps-seq__name">Strasbourg</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/luxembourg.mp4" data-length="130.20" data-poster="assets/video/tour/luxembourg.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/luxembourg_top.mp4" data-top-poster="assets/video/tour/luxembourg_top.jpg"
+              data-title="Luxembourg" data-city="Luxembourg" data-lat="49.6003" data-lon="6.1330"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/luxembourg.mp4" data-input-view="158 0 644 540" data-input-start="88.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/giHQmVbOuYo">
+              <img src="assets/video/tour/luxembourg_thumb.jpg" width="286" height="240" alt="Luxembourg: input video" loading="lazy">
+              <span class="ps-seq__name">Luxembourg</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/brussels.mp4" data-length="81.57" data-poster="assets/video/tour/brussels.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/brussels_top.mp4" data-top-poster="assets/video/tour/brussels_top.jpg"
+              data-title="Brussels" data-city="Brussels" data-lat="50.8428" data-lon="4.3589"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/brussels.mp4" data-input-view="158 0 644 540" data-input-start="6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/DmmEKbLOzTg">
+              <img src="assets/video/tour/brussels_thumb.jpg" width="286" height="240" alt="Brussels: input video" loading="lazy">
+              <span class="ps-seq__name">Brussels</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/amsterdam.mp4" data-length="122.50" data-poster="assets/video/tour/amsterdam.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/amsterdam_top.mp4" data-top-poster="assets/video/tour/amsterdam_top.jpg"
+              data-title="Amsterdam" data-city="Amsterdam" data-lat="52.3756" data-lon="4.8984"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/amsterdam.mp4" data-input-view="158 0 644 540" data-input-start="8"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/XcSzjSCIWV8">
+              <img src="assets/video/tour/amsterdam_thumb.jpg" width="286" height="240" alt="Amsterdam: input video" loading="lazy">
+              <span class="ps-seq__name">Amsterdam</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/copenhagen.mp4" data-length="224.37" data-poster="assets/video/tour/copenhagen.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/copenhagen_top.mp4" data-top-poster="assets/video/tour/copenhagen_top.jpg"
+              data-title="Copenhagen" data-city="Copenhagen" data-lat="55.6759" data-lon="12.5682"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/copenhagen.mp4" data-input-view="158 0 644 540" data-input-start="147.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/yUsYZ75JSw0">
+              <img src="assets/video/tour/copenhagen_thumb.jpg" width="286" height="240" alt="Copenhagen: input video" loading="lazy">
+              <span class="ps-seq__name">Copenhagen</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/stockholm.mp4" data-length="143.37" data-poster="assets/video/tour/stockholm.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/stockholm_top.mp4" data-top-poster="assets/video/tour/stockholm_top.jpg"
+              data-title="Stockholm" data-city="Stockholm" data-lat="59.3312" data-lon="18.0614"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/stockholm.mp4" data-input-view="158 0 644 540" data-input-start="84"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/P6fHFkx7WsM">
+              <img src="assets/video/tour/stockholm_thumb.jpg" width="286" height="240" alt="Stockholm: input video" loading="lazy">
+              <span class="ps-seq__name">Stockholm</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/helsinki.mp4" data-length="149.20" data-poster="assets/video/tour/helsinki.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/helsinki_top.mp4" data-top-poster="assets/video/tour/helsinki_top.jpg"
+              data-title="Helsinki" data-city="Helsinki" data-lat="60.1675" data-lon="24.9476"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/helsinki.mp4" data-input-view="158 0 644 540" data-input-start="31.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/y9NZL6CmUyc">
+              <img src="assets/video/tour/helsinki_thumb.jpg" width="286" height="240" alt="Helsinki: input video" loading="lazy">
+              <span class="ps-seq__name">Helsinki</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tallinn.mp4" data-length="178.77" data-poster="assets/video/tour/tallinn.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tallinn_top.mp4" data-top-poster="assets/video/tour/tallinn_top.jpg"
+              data-title="Tallinn" data-city="Tallinn" data-lat="59.4372" data-lon="24.7453"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tallinn.mp4" data-input-view="158 0 644 540" data-input-start="57.2"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/wjmhWSe30Go">
+              <img src="assets/video/tour/tallinn_thumb.jpg" width="286" height="240" alt="Tallinn: input video" loading="lazy">
+              <span class="ps-seq__name">Tallinn</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vilnius.mp4" data-length="142.57" data-poster="assets/video/tour/vilnius.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vilnius_top.mp4" data-top-poster="assets/video/tour/vilnius_top.jpg"
+              data-title="Vilnius" data-city="Vilnius" data-lat="54.6743" data-lon="25.2896"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vilnius.mp4" data-input-view="158 0 644 540" data-input-start="11.4"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/k9yu6MIyONc">
+              <img src="assets/video/tour/vilnius_thumb.jpg" width="286" height="240" alt="Vilnius: input video" loading="lazy">
+              <span class="ps-seq__name">Vilnius</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/berlin.mp4" data-length="114.67" data-poster="assets/video/tour/berlin.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/berlin_top.mp4" data-top-poster="assets/video/tour/berlin_top.jpg"
+              data-title="Berlin" data-city="Berlin" data-lat="52.5197" data-lon="13.4045"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/berlin.mp4" data-input-view="158 0 644 540" data-input-start="104.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/gA1aLQCCZQE">
+              <img src="assets/video/tour/berlin_thumb.jpg" width="286" height="240" alt="Berlin: input video" loading="lazy">
+              <span class="ps-seq__name">Berlin</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dresden.mp4" data-length="138.40" data-poster="assets/video/tour/dresden.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dresden_top.mp4" data-top-poster="assets/video/tour/dresden_top.jpg"
+              data-title="Dresden" data-city="Dresden" data-lat="51.0409" data-lon="13.7333"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dresden.mp4" data-input-view="158 0 644 540" data-input-start="93.4"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/3gU8FCkcIEI">
+              <img src="assets/video/tour/dresden_thumb.jpg" width="286" height="240" alt="Dresden: input video" loading="lazy">
+              <span class="ps-seq__name">Dresden</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/prague.mp4" data-length="112.30" data-poster="assets/video/tour/prague.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/prague_top.mp4" data-top-poster="assets/video/tour/prague_top.jpg"
+              data-title="Prague" data-city="Prague" data-lat="50.0893" data-lon="14.3988"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/prague.mp4" data-input-view="158 0 644 540" data-input-start="60"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/Nqc1f9oR1d0">
+              <img src="assets/video/tour/prague_thumb.jpg" width="286" height="240" alt="Prague: input video" loading="lazy">
+              <span class="ps-seq__name">Prague</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/krakow.mp4" data-length="97.00" data-poster="assets/video/tour/krakow.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/krakow_top.mp4" data-top-poster="assets/video/tour/krakow_top.jpg"
+              data-title="Krakow" data-city="Krakow" data-lat="50.0621" data-lon="19.9393"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/krakow.mp4" data-input-view="158 0 644 540" data-input-start="88"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/7WEe7rIcwS8">
+              <img src="assets/video/tour/krakow_thumb.jpg" width="286" height="240" alt="Krakow: input video" loading="lazy">
+              <span class="ps-seq__name">Krakow</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vienna.mp4" data-length="112.97" data-poster="assets/video/tour/vienna.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vienna_top.mp4" data-top-poster="assets/video/tour/vienna_top.jpg"
+              data-title="Vienna" data-city="Vienna" data-lat="48.2094" data-lon="16.3684"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vienna.mp4" data-input-view="158 0 644 540" data-input-start="108.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/VD-jgk6HKOg">
+              <img src="assets/video/tour/vienna_thumb.jpg" width="286" height="240" alt="Vienna: input video" loading="lazy">
+              <span class="ps-seq__name">Vienna</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/ljubljana.mp4" data-length="92.50" data-poster="assets/video/tour/ljubljana.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/ljubljana_top.mp4" data-top-poster="assets/video/tour/ljubljana_top.jpg"
+              data-title="Ljubljana" data-city="Ljubljana" data-lat="46.0521" data-lon="14.5105"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/ljubljana.mp4" data-input-view="158 0 644 540" data-input-start="29.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/dtSIDJz76b4">
+              <img src="assets/video/tour/ljubljana_thumb.jpg" width="286" height="240" alt="Ljubljana: input video" loading="lazy">
+              <span class="ps-seq__name">Ljubljana</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/munich.mp4" data-length="123.27" data-poster="assets/video/tour/munich.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/munich_top.mp4" data-top-poster="assets/video/tour/munich_top.jpg"
+              data-title="Munich" data-city="Munich" data-lat="48.1338" data-lon="11.5676"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/munich.mp4" data-input-view="158 0 644 540" data-input-start="61.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/w-kxsOc3Ors">
+              <img src="assets/video/tour/munich_thumb.jpg" width="286" height="240" alt="Munich: input video" loading="lazy">
+              <span class="ps-seq__name">Munich</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/zurich.mp4" data-length="121.37" data-poster="assets/video/tour/zurich.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/zurich_top.mp4" data-top-poster="assets/video/tour/zurich_top.jpg"
+              data-title="Zurich" data-city="Zurich" data-lat="47.379" data-lon="8.54"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/zurich.mp4" data-input-view="158 0 644 540" data-input-start="50.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/_NmYvuEILw4">
+              <img src="assets/video/tour/zurich_thumb.jpg" width="286" height="240" alt="Zurich: input video" loading="lazy">
+              <span class="ps-seq__name">Zurich</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/milan.mp4" data-length="153.80" data-poster="assets/video/tour/milan.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/milan_top.mp4" data-top-poster="assets/video/tour/milan_top.jpg"
+              data-title="Milan" data-city="Milan" data-lat="45.4656" data-lon="9.19"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/milan.mp4" data-input-view="158 0 644 540" data-input-start="20"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/w4VwhxaaY8o">
+              <img src="assets/video/tour/milan_thumb.jpg" width="286" height="240" alt="Milan: input video" loading="lazy">
+              <span class="ps-seq__name">Milan</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/florence.mp4" data-length="65.30" data-poster="assets/video/tour/florence.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/florence_top.mp4" data-top-poster="assets/video/tour/florence_top.jpg"
+              data-title="Florence" data-city="Florence" data-lat="43.7733" data-lon="11.2553"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/florence.mp4" data-input-view="158 0 644 540" data-input-start="20"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/jyODQ6BEUO0">
+              <img src="assets/video/tour/florence_thumb.jpg" width="286" height="240" alt="Florence: input video" loading="lazy">
+              <span class="ps-seq__name">Florence</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome.mp4" data-length="93.50" data-poster="assets/video/tour/rome.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome_top.mp4" data-top-poster="assets/video/tour/rome_top.jpg"
+              data-title="Rome, from the Capitoline Hill" data-city="Rome" data-walk="From the Capitoline Hill"
+              data-lat="41.8934" data-lon="12.4828"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome.mp4" data-input-view="158 0 644 540" data-input-start="20"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/eAULANzO7dc">
+              <img src="assets/video/tour/rome_thumb.jpg" width="286" height="240" alt="Rome, from the Capitoline Hill: input video" loading="lazy">
+              <span class="ps-seq__name">Rome 1</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome2.mp4" data-length="199.37" data-poster="assets/video/tour/rome2.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome2_top.mp4" data-top-poster="assets/video/tour/rome2_top.jpg"
+              data-title="Rome, from the Vatican" data-city="Rome" data-walk="From the Vatican"
+              data-lat="41.9033" data-lon="12.4578"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/rome2.mp4" data-input-view="158 0 644 540" data-input-start="71.3"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/_R6TkCETd1c">
+              <img src="assets/video/tour/rome2_thumb.jpg" width="286" height="240" alt="Rome, from the Vatican: input video" loading="lazy">
+              <span class="ps-seq__name">Rome 2</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dubrovnik.mp4" data-length="36.70" data-poster="assets/video/tour/dubrovnik.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dubrovnik_top.mp4" data-top-poster="assets/video/tour/dubrovnik_top.jpg"
+              data-title="Dubrovnik" data-city="Dubrovnik" data-lat="42.6418" data-lon="18.106"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/dubrovnik.mp4" data-input-view="158 0 644 540" data-input-start="11.2"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/98tkopJSTmI">
+              <img src="assets/video/tour/dubrovnik_thumb.jpg" width="286" height="240" alt="Dubrovnik: input video" loading="lazy">
+              <span class="ps-seq__name">Dubrovnik</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tirana.mp4" data-length="128.50" data-poster="assets/video/tour/tirana.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tirana_top.mp4" data-top-poster="assets/video/tour/tirana_top.jpg"
+              data-title="Tirana" data-city="Tirana" data-lat="41.3278" data-lon="19.8193"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tirana.mp4" data-input-view="158 0 644 540" data-input-start="118.2"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/FUhefJPvuZM">
+              <img src="assets/video/tour/tirana_thumb.jpg" width="286" height="240" alt="Tirana: input video" loading="lazy">
+              <span class="ps-seq__name">Tirana</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/skopje.mp4" data-length="102.80" data-poster="assets/video/tour/skopje.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/skopje_top.mp4" data-top-poster="assets/video/tour/skopje_top.jpg"
+              data-title="Skopje" data-city="Skopje" data-lat="42.0027" data-lon="21.4391"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/skopje.mp4" data-input-view="158 0 644 540" data-input-start="69.9"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/wzYu4mrIgb4">
+              <img src="assets/video/tour/skopje_thumb.jpg" width="286" height="240" alt="Skopje: input video" loading="lazy">
+              <span class="ps-seq__name">Skopje</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belgrade.mp4" data-length="136.47" data-poster="assets/video/tour/belgrade.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belgrade_top.mp4" data-top-poster="assets/video/tour/belgrade_top.jpg"
+              data-title="Belgrade" data-city="Belgrade" data-lat="44.8162" data-lon="20.4595"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/belgrade.mp4" data-input-view="158 0 644 540" data-input-start="125.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/WmKNcI4atpA">
+              <img src="assets/video/tour/belgrade_thumb.jpg" width="286" height="240" alt="Belgrade: input video" loading="lazy">
+              <span class="ps-seq__name">Belgrade</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bucharest.mp4" data-length="111.87" data-poster="assets/video/tour/bucharest.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bucharest_top.mp4" data-top-poster="assets/video/tour/bucharest_top.jpg"
+              data-title="Bucharest" data-city="Bucharest" data-lat="44.4325" data-lon="26.1042"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bucharest.mp4" data-input-view="158 0 644 540" data-input-start="106.7"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/h79ajATWlhM">
+              <img src="assets/video/tour/bucharest_thumb.jpg" width="286" height="240" alt="Bucharest: input video" loading="lazy">
+              <span class="ps-seq__name">Bucharest</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chisinau.mp4" data-length="134.83" data-poster="assets/video/tour/chisinau.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chisinau_top.mp4" data-top-poster="assets/video/tour/chisinau_top.jpg"
+              data-title="Chisinau" data-city="Chisinau" data-lat="47.0249" data-lon="28.8329"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chisinau.mp4" data-input-view="158 0 644 540" data-input-start="107.9"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/nH_oHUIOe6E">
+              <img src="assets/video/tour/chisinau_thumb.jpg" width="286" height="240" alt="Chisinau: input video" loading="lazy">
+              <span class="ps-seq__name">Chisinau</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/madrid.mp4" data-length="142.60" data-poster="assets/video/tour/madrid.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/madrid_top.mp4" data-top-poster="assets/video/tour/madrid_top.jpg"
+              data-title="Madrid" data-city="Madrid" data-lat="40.4168" data-lon="-3.7038"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/madrid.mp4" data-input-view="158 0 644 540" data-input-start="60"
+              data-credit="L&#39;explorateur (CC BY)" data-credit-url="https://youtu.be/e40yCd0DzQ4">
+              <img src="assets/video/tour/madrid_thumb.jpg" width="286" height="240" alt="Madrid: input video" loading="lazy">
+              <span class="ps-seq__name">Madrid</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/seville.mp4" data-length="233.77" data-poster="assets/video/tour/seville.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/seville_top.mp4" data-top-poster="assets/video/tour/seville_top.jpg"
+              data-title="Seville" data-city="Seville" data-lat="37.3861" data-lon="-5.992"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/seville.mp4" data-input-view="158 0 644 540" data-input-start="186.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/iQ_FQM8D9uc">
+              <img src="assets/video/tour/seville_thumb.jpg" width="286" height="240" alt="Seville: input video" loading="lazy">
+              <span class="ps-seq__name">Seville</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/lisbon.mp4" data-length="99.27" data-poster="assets/video/tour/lisbon.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/lisbon_top.mp4" data-top-poster="assets/video/tour/lisbon_top.jpg"
+              data-title="Lisbon" data-city="Lisbon" data-lat="38.7073" data-lon="-9.1365"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/lisbon.mp4" data-input-view="158 0 644 540" data-input-start="17.45"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/m0K29dzyLCc">
+              <img src="assets/video/tour/lisbon_thumb.jpg" width="286" height="240" alt="Lisbon: input video" loading="lazy">
+              <span class="ps-seq__name">Lisbon</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/laspalmas.mp4" data-length="104.07" data-poster="assets/video/tour/laspalmas.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/laspalmas_top.mp4" data-top-poster="assets/video/tour/laspalmas_top.jpg"
+              data-title="Las Palmas" data-city="Las Palmas" data-lat="28.1014" data-lon="-15.4156"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/laspalmas.mp4" data-input-view="158 0 644 540" data-input-start="45.8"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/Akpkep0kHvY">
+              <img src="assets/video/tour/laspalmas_thumb.jpg" width="286" height="240" alt="Las Palmas: input video" loading="lazy">
+              <span class="ps-seq__name">Las Palmas</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/larnaca.mp4" data-length="112.37" data-poster="assets/video/tour/larnaca.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/larnaca_top.mp4" data-top-poster="assets/video/tour/larnaca_top.jpg"
+              data-title="Larnaca" data-city="Larnaca" data-lat="34.9175" data-lon="33.6377"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/larnaca.mp4" data-input-view="158 0 644 540" data-input-start="9.0"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/vs7WqrbboaM">
+              <img src="assets/video/tour/larnaca_thumb.jpg" width="286" height="240" alt="Larnaca: input video" loading="lazy">
+              <span class="ps-seq__name">Larnaca</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/samarkand.mp4" data-length="110.77" data-poster="assets/video/tour/samarkand.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/samarkand_top.mp4" data-top-poster="assets/video/tour/samarkand_top.jpg"
+              data-title="Samarkand" data-city="Samarkand" data-lat="39.6549" data-lon="66.9755"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/samarkand.mp4" data-input-view="158 0 644 540" data-input-start="7"
+              data-credit="The World Outside (CC BY)" data-credit-url="https://youtu.be/qFaJOcNW024">
+              <img src="assets/video/tour/samarkand_thumb.jpg" width="286" height="240" alt="Samarkand: input video" loading="lazy">
+              <span class="ps-seq__name">Samarkand</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_ginza.mp4" data-length="99.37" data-poster="assets/video/tour/tokyo_ginza.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_ginza_top.mp4" data-top-poster="assets/video/tour/tokyo_ginza_top.jpg"
+              data-title="Tokyo, Ginza" data-city="Tokyo" data-walk="Ginza" data-lat="35.6748" data-lon="139.7632"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_ginza.mp4" data-input-view="158 0 644 540" data-input-start="48"
+              data-credit="Tranquility on the move (CC BY)" data-credit-url="https://youtu.be/8XpM1oQlyAo">
+              <img src="assets/video/tour/tokyo_ginza_thumb.jpg" width="286" height="240" alt="Tokyo, Ginza: input video" loading="lazy">
+              <span class="ps-seq__name">Tokyo 1</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_nakameguro.mp4" data-length="111.77" data-poster="assets/video/tour/tokyo_nakameguro.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_nakameguro_top.mp4" data-top-poster="assets/video/tour/tokyo_nakameguro_top.jpg"
+              data-title="Tokyo, Nakameguro" data-city="Tokyo" data-walk="Nakameguro" data-lat="35.6442" data-lon="139.6996"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/tokyo_nakameguro.mp4" data-input-view="208 42 544 456" data-input-start="4"
+              data-credit="Kmt Time (CC BY)" data-credit-url="https://youtu.be/Cg_9hjAm5gU">
+              <img src="assets/video/tour/tokyo_nakameguro_thumb.jpg" width="286" height="240" alt="Tokyo, Nakameguro: input video" loading="lazy">
+              <span class="ps-seq__name">Tokyo 2</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai.mp4" data-length="95.20" data-poster="assets/video/tour/shanghai.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai_top.mp4" data-top-poster="assets/video/tour/shanghai_top.jpg"
+              data-title="Shanghai, the Bund" data-city="Shanghai" data-walk="The Bund" data-lat="31.2447" data-lon="121.4858"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai.mp4" data-input-view="158 0 644 540" data-input-start="13"
+              data-credit="LOVE SHANGHAI (CC BY)" data-credit-url="https://youtu.be/zMs7AYUt6Qw">
+              <img src="assets/video/tour/shanghai_thumb.jpg" width="286" height="240" alt="Shanghai, the Bund: input video" loading="lazy">
+              <span class="ps-seq__name">Shanghai 1</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai_fc.mp4" data-length="125.27" data-poster="assets/video/tour/shanghai_fc.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai_fc_top.mp4" data-top-poster="assets/video/tour/shanghai_fc_top.jpg"
+              data-title="Shanghai, French Concession" data-city="Shanghai" data-walk="French Concession" data-lat="31.2053" data-lon="121.4410"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/shanghai_fc.mp4" data-input-view="158 0 644 540" data-input-start="17.2"
+              data-credit="LOVE SHANGHAI (CC BY)" data-credit-url="https://youtu.be/Vi4oy67zlIo">
+              <img src="assets/video/tour/shanghai_fc_thumb.jpg" width="286" height="240" alt="Shanghai, French Concession: input video" loading="lazy">
+              <span class="ps-seq__name">Shanghai 2</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/hanoi.mp4" data-length="166.77" data-poster="assets/video/tour/hanoi.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/hanoi_top.mp4" data-top-poster="assets/video/tour/hanoi_top.jpg"
+              data-title="Hanoi" data-city="Hanoi" data-lat="21.0305" data-lon="105.8535"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/hanoi.mp4" data-input-view="158 0 644 540" data-input-start="27.4"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/PTKns8vDF4Q">
+              <img src="assets/video/tour/hanoi_thumb.jpg" width="286" height="240" alt="Hanoi: input video" loading="lazy">
+              <span class="ps-seq__name">Hanoi</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chiangmai.mp4" data-length="109.80" data-poster="assets/video/tour/chiangmai.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chiangmai_top.mp4" data-top-poster="assets/video/tour/chiangmai_top.jpg"
+              data-title="Chiang Mai" data-city="Chiang Mai" data-lat="18.7878" data-lon="98.9933"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/chiangmai.mp4" data-input-view="158 0 644 540" data-input-start="20.0"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/82EpisOdQYQ">
+              <img src="assets/video/tour/chiangmai_thumb.jpg" width="286" height="240" alt="Chiang Mai: input video" loading="lazy">
+              <span class="ps-seq__name">Chiang Mai</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bangkok.mp4" data-length="145.00" data-poster="assets/video/tour/bangkok.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bangkok_top.mp4" data-top-poster="assets/video/tour/bangkok_top.jpg"
+              data-title="Bangkok" data-city="Bangkok" data-lat="13.7615" data-lon="100.4917"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/bangkok.mp4" data-input-view="158 0 644 540" data-input-start="50.0"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/zi9CBfdZtDI">
+              <img src="assets/video/tour/bangkok_thumb.jpg" width="286" height="240" alt="Bangkok: input video" loading="lazy">
+              <span class="ps-seq__name">Bangkok</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/kualalumpur.mp4" data-length="62.70" data-poster="assets/video/tour/kualalumpur.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/kualalumpur_top.mp4" data-top-poster="assets/video/tour/kualalumpur_top.jpg"
+              data-title="Kuala Lumpur" data-city="Kuala Lumpur" data-lat="3.1474" data-lon="101.6959"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/kualalumpur.mp4" data-input-view="158 0 644 540" data-input-start="8.6"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/hydz8tf7d7s">
+              <img src="assets/video/tour/kualalumpur_thumb.jpg" width="286" height="240" alt="Kuala Lumpur: input video" loading="lazy">
+              <span class="ps-seq__name">Kuala Lumpur</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/singapore.mp4" data-length="104.07" data-poster="assets/video/tour/singapore.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/singapore_top.mp4" data-top-poster="assets/video/tour/singapore_top.jpg"
+              data-title="Singapore" data-city="Singapore" data-lat="1.3009" data-lon="103.8601"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/singapore.mp4" data-input-view="158 0 644 540" data-input-start="69.5"
+              data-credit="POPtravel (CC BY)" data-credit-url="https://youtu.be/gmlGGwuctRo">
+              <img src="assets/video/tour/singapore_thumb.jpg" width="286" height="240" alt="Singapore: input video" loading="lazy">
+              <span class="ps-seq__name">Singapore</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sydney.mp4" data-length="187.27" data-poster="assets/video/tour/sydney.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sydney_top.mp4" data-top-poster="assets/video/tour/sydney_top.jpg"
+              data-title="Sydney" data-city="Sydney" data-lat="-33.869" data-lon="151.2083"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sydney.mp4" data-input-view="158 0 644 540" data-input-start="11.6"
+              data-credit="Sit and Wander Tours (CC BY)" data-credit-url="https://youtu.be/oNKtB8ojnZw">
+              <img src="assets/video/tour/sydney_thumb.jpg" width="286" height="240" alt="Sydney: input video" loading="lazy">
+              <span class="ps-seq__name">Sydney</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vancouver.mp4" data-length="120.57" data-poster="assets/video/tour/vancouver.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vancouver_top.mp4" data-top-poster="assets/video/tour/vancouver_top.jpg"
+              data-title="Vancouver" data-city="Vancouver" data-lat="49.2909" data-lon="-123.1343"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/vancouver.mp4" data-input-view="158 0 644 540" data-input-start="67.5"
+              data-credit="Ava Yeganeh (CC BY)" data-credit-url="https://youtu.be/nrhE29j30Uc">
+              <img src="assets/video/tour/vancouver_thumb.jpg" width="286" height="240" alt="Vancouver: input video" loading="lazy">
+              <span class="ps-seq__name">Vancouver</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sanfrancisco_bike.mp4" data-length="274.97" data-poster="assets/video/tour/sanfrancisco_bike.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sanfrancisco_bike_top.mp4" data-top-poster="assets/video/tour/sanfrancisco_bike_top.jpg"
+              data-title="San Francisco" data-city="San Francisco" data-lat="37.7949" data-lon="-122.3943"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/sanfrancisco_bike.mp4" data-input-view="158 0 644 540" data-input-start="253.0"
+              data-credit="SF Bay Area Bicycle (CC BY)" data-credit-url="https://youtu.be/7WyqlE306j0">
+              <img src="assets/video/tour/sanfrancisco_bike_thumb.jpg" width="286" height="240" alt="San Francisco: input video" loading="lazy">
+              <span class="ps-seq__name">San Francisco</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/morgantown.mp4" data-length="71.67" data-poster="assets/video/tour/morgantown.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/morgantown_top.mp4" data-top-poster="assets/video/tour/morgantown_top.jpg"
+              data-title="Morgantown" data-city="Morgantown" data-lat="39.6342" data-lon="-79.9547"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/morgantown.mp4" data-input-view="158 0 644 540" data-input-start="40.1"
+              data-credit="James East (CC BY)" data-credit-url="https://youtu.be/sZ42BwugrRU">
+              <img src="assets/video/tour/morgantown_thumb.jpg" width="286" height="240" alt="Morgantown: input video" loading="lazy">
+              <span class="ps-seq__name">Morgantown</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/newyork.mp4" data-length="130.47" data-poster="assets/video/tour/newyork.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/newyork_top.mp4" data-top-poster="assets/video/tour/newyork_top.jpg"
+              data-title="New York" data-city="New York" data-lat="40.6900" data-lon="-73.9832"
+              data-fit="right" data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/tour/newyork.mp4" data-input-view="158 0 644 540" data-input-start="41.8"
+              data-credit="Patsickle (CC BY)" data-credit-url="https://youtu.be/RKq5RX59_pE">
+              <img src="assets/video/tour/newyork_thumb.jpg" width="286" height="240" alt="New York: input video" loading="lazy">
+              <span class="ps-seq__name">New York</span>
+            </button>
+          </div>
+        </div>
+          <button type="button" class="ps-tour__arrow ps-tour__arrow--down" data-tour-rows="1" aria-label="Show more cities"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+        </div>
+        <p class="ps-seq__hint">
+          <span class="ps-hover-only">Hover over a city above to play its video.</span>
+          <span data-tour-credit></span>
+        </p>
+        <p class="ps-under">
+          We run MoM on hour-long, in-the-wild YouTube videos across
+          <b class="ps-kw ps-kw--cities">50+ cities</b> in the world, reconstructing
+          <b class="ps-kw ps-kw--hours">60+ hours</b>,
+          <b class="ps-kw ps-kw--frames">1M+ frames</b>, and
+          <b class="ps-kw ps-kw--metres">300+ km</b> of multi-kilometer trajectories in
+          <b class="ps-kw ps-kw--metres">metric scale</b> from monocular videos to show its generalization capability.
+        </p>
+      </div>
+
+      <h3 id="abstract" style="text-align:center;" class="mt-5">Abstract</h3>
+      <hr class="hr">
+      <p>
+        Large-scale localization and mapping with monocular SLAM inherently suffers from accumulated drift and scale
+        ambiguity without loop closures, while localization against pre-built 3D maps is prohibitively expensive to
+        scale. In this paper, we introduce MoM, a framework that leverages standard-definition 2D street maps as a
+        universal geometric and metric prior to ground 3D reconstruction. At its core, it is a multi-view transformer
+        that jointly predicts gravity-aligned metric 3D geometry and 3-DoF map localization volumes from images and 2D
+        map tiles. To train our model at scale, we develop a pseudo ground-truth pipeline that fuses neural map matching
+        with SfM poses to correct GPS noise. For large-scale online mapping, we formulate a submap-based pose graph
+        optimization with a max-mixture model to dynamically resolve perceptual ambiguities in map localization.
+        Experiments demonstrate that MoM achieves state-of-the-art large-scale metric tracking and reconstruction, eliminating
+        horizontal drift without loop closures.
+      </p>
+      <figure class="ps-figure ps-figure--teaser text-center">
+        <img src="assets/img/teaser.jpg"
+          alt="28 independently mapped sequences sitting on a 2D street map and forming a metric 3D city model.">
+      </figure>
+      <p class="ps-tldr">
+        <b>TL;DR:</b> MoM achieves <b class="ps-kw ps-kw--online">online</b>, <b class="ps-kw ps-kw--scale">large-scale</b>,
+        <b class="ps-kw ps-kw--gravity">gravity-aligned</b>, <b class="ps-kw ps-kw--metric">metric-scale</b>, and
+        <b class="ps-kw ps-kw--geo">geo-referenced</b> dense 3D mapping and localization by grounding
+        monocular reconstruction onto 2D standard-definition maps.
+      </p>
+
+      <h3 id="method" style="text-align:center;" class="mt-5">Method</h3>
+      <hr class="hr">
+      <div class="ps-ov-tabs" data-mtabs>
+      <div class="ps-ftabs" role="tablist" aria-label="Method parts">
+        <button type="button" role="tab" class="ps-ftab" id="mt2-model" aria-controls="mp2-model">Model</button>
+        <button type="button" role="tab" class="ps-ftab" id="mt2-pgt" aria-controls="mp2-pgt">Pseudo ground truth</button>
+        <button type="button" role="tab" class="ps-ftab" id="mt2-map" aria-controls="mp2-map">Large-scale mapping</button>
+        <span class="ps-tabs__ind" aria-hidden="true"></span>
+      </div>
+      <div role="tabpanel" class="ps-fpanel" id="mp2-model" aria-labelledby="mt2-model">
+      <figure class="ps-figure text-center">
+        <span class="ps-themed">
+          <img class="ps-light-only" src="assets/img/method.png" alt="Model overview: multi-view images and 2D map tiles go through a frozen multi-view transformer and a trainable map branch.">
+          <img class="ps-dark-only" src="assets/img/method_dark.webp" alt="Model overview: multi-view images and 2D map tiles go through a frozen multi-view transformer and a trainable map branch.">
+        </span>
+      </figure>
+      <p class="ps-short">
+        Given multi-view images and corresponding 2D map tiles, our feed-forward model unifies 3D reconstruction and
+        map localization. We build upon a frozen multi-view transformer and introduce a trainable map branch
+        that exchanges visual and map cues via cross-attention. The network jointly predicts gravity-aligned 6-DoF
+        camera poses, metric scale factor, depth, and 3-DoF map localization probability volumes, which can be further
+        refined by a neural map matcher.
+      </p>
+      </div>
+      <div role="tabpanel" class="ps-fpanel" id="mp2-pgt" aria-labelledby="mt2-pgt" hidden>
+      <div class="ps-pair">
+        <figure>
+          <figcaption class="ps-c-gps">GPS</figcaption>
+          <img src="assets/img/method/pgt_gps.jpg" width="1800" height="753"
+            alt="Top-down SfM reconstruction of a street placed by GPS: the camera arrows run through the buildings.">
+        </figure>
+        <figure>
+          <figcaption class="ps-c-pgt">Pseudo GT (ours)</figcaption>
+          <img src="assets/img/method/pgt_ours.jpg" width="1800" height="753"
+            alt="The same reconstruction moved and turned onto the street of the map by our pseudo ground truth.">
+        </figure>
+      </div>
+      <p class="ps-short">Crowd-sourced platforms such as Mapillary provide accurate SfM reconstructions at scale, but their
+        geo-registration relies on consumer-grade GPS tags corrupted by multipath errors and systematic offsets. To prevent
+        GPS errors from corrupting the model, we propose a pseudo ground-truth generation pipeline that re-registers each
+        sequence by fusing neural map-matching probability volumes across multiple frames with known relative poses.</p>
+      </div>
+      <div role="tabpanel" class="ps-fpanel" id="mp2-map" aria-labelledby="mt2-map" hidden>
+      <figure class="ps-mapfig"><div class="ps-mapfig__half"><svg viewBox="0 0 470 254" role="img" aria-label="Local submap reconstruction: the video is split into overlapping submaps; each is reconstructed once, leveled with gravity and frozen, leaving one Sim(2) pose to estimate" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfl-ego" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-ego"/></marker><marker id="mfl-map" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-map"/></marker><marker id="mfl-c0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c0"/></marker><marker id="mfl-c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c1"/></marker><marker id="mfl-c2" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c2"/></marker><clipPath id="mfl-r6" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".072" ry=".072"/></clipPath><clipPath id="mfl-r4" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".045" ry=".075"/></clipPath><clipPath id="mfl-r8" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".055" ry=".073"/></clipPath></defs><text x="0.0" y="18.0" text-anchor="start" class="mf-ink mf-title" >Local Submap Reconstruction</text><image href="assets/img/method/map_f0.jpg" x="0" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f1.jpg" x="56" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f2.jpg" x="112" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f3.jpg" x="168" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f4.jpg" x="224" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f5.jpg" x="280" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f6.jpg" x="336" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><image href="assets/img/method/map_f7.jpg" x="392" y="36" width="52" height="32" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r4)"/><text x="450.0" y="58.0" text-anchor="start" class="mf-muted" style="font-size:18px">⋯</text><rect x="0" y="76" width="220" height="11" rx="5.5" class="mf-bar c0"/><path d="M110.0,87 C110.0,110 73.0,112 73.0,138" class="mf-link c0" marker-end="url(#mfl-c0)"/><image href="assets/img/method/map_sub1.jpg" x="0.0" y="142" width="146" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r8)"/><rect x="0.0" y="142" width="146" height="110" rx="8" class="mf-frame c0"/><rect x="112" y="90" width="220" height="11" rx="5.5" class="mf-bar c1"/><path d="M222.0,101 C222.0,124 227.0,112 227.0,138" class="mf-link c1" marker-end="url(#mfl-c1)"/><image href="assets/img/method/map_sub2.jpg" x="154.0" y="142" width="146" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r8)"/><rect x="154.0" y="142" width="146" height="110" rx="8" class="mf-frame c1"/><rect x="224" y="104" width="220" height="11" rx="5.5" class="mf-bar c2"/><path d="M334.0,115 C334.0,138 381.0,112 381.0,138" class="mf-link c2" marker-end="url(#mfl-c2)"/><image href="assets/img/method/map_sub3.jpg" x="308.0" y="142" width="146" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfl-r8)"/><rect x="308.0" y="142" width="146" height="110" rx="8" class="mf-frame c2"/></svg></div><div class="ps-mapfig__half" data-mapseqs><div class="ps-mapfig__view" data-mapseq="k00"><svg viewBox="0 0 480 254" role="img" aria-label="Global submap localization on KITTI 00: three consecutive submaps joined by ego-motion, each with its map likelihood; the pose graph keeps the peak consistent with ego-motion, or the null hypothesis when the map is uninformative" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfg-k00-ego" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-ego"/></marker><marker id="mfg-k00-map" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-map"/></marker><marker id="mfg-k00-c0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c0"/></marker><marker id="mfg-k00-c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c1"/></marker><marker id="mfg-k00-c2" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c2"/></marker><clipPath id="mfg-k00-r6" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".072" ry=".072"/></clipPath><clipPath id="mfg-k00-r4" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".045" ry=".075"/></clipPath><clipPath id="mfg-k00-r8" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".055" ry=".073"/></clipPath></defs><text x="0.0" y="18.0" text-anchor="start" class="mf-ink mf-title" >Global Submap Localization</text><text x="480.0" y="18.0" text-anchor="end" class="mf-muted mf-sm" >KITTI 00</text><line x1="120" y1="208" x2="190" y2="208" class="mf-ego" marker-start="url(#mfg-k00-ego)" marker-end="url(#mfg-k00-ego)"/><text x="155.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><line x1="290" y1="208" x2="360" y2="208" class="mf-ego" marker-start="url(#mfg-k00-ego)" marker-end="url(#mfg-k00-ego)"/><text x="325.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><image href="assets/img/method/map_loc_k00_0.jpg" x="22.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-r6)"/><rect x="22.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="83.3" y1="99.0" x2="70" y2="160" class="mf-map" marker-end="url(#mfg-k00-map)"/><text x="82.0" y="152.0" text-anchor="start" class="mf-f-map mf-sm" >map localization</text><clipPath id="mfg-k00-n0"><circle cx="70" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k00_0.jpg" x="26" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-n0)"/><circle cx="70" cy="208" r="44" class="mf-frame mf-frame--node c0"/><image href="assets/img/method/map_loc_k00_1.jpg" x="192.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-r6)"/><rect x="192.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="250.8" y1="98.1" x2="240" y2="160" class="mf-map" marker-end="url(#mfg-k00-map)"/><clipPath id="mfg-k00-n1"><circle cx="240" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k00_1.jpg" x="196" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-n1)"/><circle cx="240" cy="208" r="44" class="mf-frame mf-frame--node c1"/><image href="assets/img/method/map_loc_k00_2.jpg" x="362.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-r6)"/><rect x="362.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="419.5" y1="97.1" x2="410" y2="160" class="mf-map" marker-end="url(#mfg-k00-map)"/><clipPath id="mfg-k00-n2"><circle cx="410" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k00_2.jpg" x="366" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k00-n2)"/><circle cx="410" cy="208" r="44" class="mf-frame mf-frame--node c2"/></svg></div><div class="ps-mapfig__view" data-mapseq="k05" hidden><svg viewBox="0 0 480 254" role="img" aria-label="Global submap localization on KITTI 05: three consecutive submaps joined by ego-motion, each with its map likelihood; the pose graph keeps the peak consistent with ego-motion, or the null hypothesis when the map is uninformative" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfg-k05-ego" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-ego"/></marker><marker id="mfg-k05-map" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-map"/></marker><marker id="mfg-k05-c0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c0"/></marker><marker id="mfg-k05-c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c1"/></marker><marker id="mfg-k05-c2" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c2"/></marker><clipPath id="mfg-k05-r6" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".072" ry=".072"/></clipPath><clipPath id="mfg-k05-r4" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".045" ry=".075"/></clipPath><clipPath id="mfg-k05-r8" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".055" ry=".073"/></clipPath></defs><text x="0.0" y="18.0" text-anchor="start" class="mf-ink mf-title" >Global Submap Localization</text><text x="480.0" y="18.0" text-anchor="end" class="mf-muted mf-sm" >KITTI 05</text><line x1="120" y1="208" x2="190" y2="208" class="mf-ego" marker-start="url(#mfg-k05-ego)" marker-end="url(#mfg-k05-ego)"/><text x="155.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><line x1="290" y1="208" x2="360" y2="208" class="mf-ego" marker-start="url(#mfg-k05-ego)" marker-end="url(#mfg-k05-ego)"/><text x="325.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><image href="assets/img/method/map_loc_k05_0.jpg" x="22.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-r6)"/><rect x="22.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="72.8" y1="94.0" x2="70" y2="160" class="mf-map" marker-end="url(#mfg-k05-map)"/><text x="82.0" y="152.0" text-anchor="start" class="mf-f-map mf-sm" >map localization</text><clipPath id="mfg-k05-n0"><circle cx="70" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k05_0.jpg" x="26" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-n0)"/><circle cx="70" cy="208" r="44" class="mf-frame mf-frame--node c0"/><image href="assets/img/method/map_loc_k05_1.jpg" x="192.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-r6)"/><rect x="192.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><path d="M196.2,86.0 L206.2,96.0 M206.2,86.0 L196.2,96.0" class="mf-cross-halo"/><path d="M196.2,86.0 L206.2,96.0 M206.2,86.0 L196.2,96.0" class="mf-cross-tile"/><line x1="243.6" y1="94.2" x2="240" y2="160" class="mf-map" marker-end="url(#mfg-k05-map)"/><clipPath id="mfg-k05-n1"><circle cx="240" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k05_1.jpg" x="196" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-n1)"/><circle cx="240" cy="208" r="44" class="mf-frame mf-frame--node c1"/><image href="assets/img/method/map_loc_k05_2.jpg" x="362.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-r6)"/><rect x="362.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="412.5" y1="94.3" x2="410" y2="160" class="mf-map" marker-end="url(#mfg-k05-map)"/><clipPath id="mfg-k05-n2"><circle cx="410" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_k05_2.jpg" x="366" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-k05-n2)"/><circle cx="410" cy="208" r="44" class="mf-frame mf-frame--node c2"/></svg></div><div class="ps-mapfig__view" data-mapseq="r13" hidden><svg viewBox="0 0 480 254" role="img" aria-label="Global submap localization on LaMAria r13: three consecutive submaps joined by ego-motion, each with its map likelihood; the pose graph keeps the peak consistent with ego-motion, or the null hypothesis when the map is uninformative" xmlns="http://www.w3.org/2000/svg"><defs><marker id="mfg-r13-ego" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-ego"/></marker><marker id="mfg-r13-map" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-map"/></marker><marker id="mfg-r13-c0" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c0"/></marker><marker id="mfg-r13-c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c1"/></marker><marker id="mfg-r13-c2" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0,1 L9.5,5 L0,9 z" class="mf-f-c2"/></marker><clipPath id="mfg-r13-r6" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".072" ry=".072"/></clipPath><clipPath id="mfg-r13-r4" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".045" ry=".075"/></clipPath><clipPath id="mfg-r13-r8" clipPathUnits="objectBoundingBox"><rect width="1" height="1" rx=".055" ry=".073"/></clipPath></defs><text x="0.0" y="18.0" text-anchor="start" class="mf-ink mf-title" >Global Submap Localization</text><text x="480.0" y="18.0" text-anchor="end" class="mf-muted mf-sm" >LaMAria r13</text><line x1="120" y1="208" x2="190" y2="208" class="mf-ego" marker-start="url(#mfg-r13-ego)" marker-end="url(#mfg-r13-ego)"/><text x="155.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><line x1="290" y1="208" x2="360" y2="208" class="mf-ego" marker-start="url(#mfg-r13-ego)" marker-end="url(#mfg-r13-ego)"/><text x="325.0" y="199.0" text-anchor="middle" class="mf-f-ego mf-sm" >ego-motion</text><image href="assets/img/method/map_loc_r13_0.jpg" x="22.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-r6)"/><rect x="22.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="64.3" y1="97.0" x2="70" y2="160" class="mf-map" marker-end="url(#mfg-r13-map)"/><text x="82.0" y="152.0" text-anchor="start" class="mf-f-map mf-sm" >map localization</text><clipPath id="mfg-r13-n0"><circle cx="70" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_r13_0.jpg" x="26" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-n0)"/><circle cx="70" cy="208" r="44" class="mf-frame mf-frame--node c0"/><image href="assets/img/method/map_loc_r13_1.jpg" x="192.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-r6)"/><rect x="192.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="240" y1="135" x2="240" y2="160" class="mf-map mf-null"/><text x="249.0" y="154.0" text-anchor="start" class="mf-f-map" style="font-size:16px">∅</text><clipPath id="mfg-r13-n1"><circle cx="240" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_r13_1.jpg" x="196" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-n1)"/><circle cx="240" cy="208" r="44" class="mf-frame mf-frame--node c1"/><image href="assets/img/method/map_loc_r13_2.jpg" x="362.0" y="36" width="96" height="96" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-r6)"/><rect x="362.0" y="36" width="96" height="96" rx="6" class="mf-tile"/><line x1="409.7" y1="95.1" x2="410" y2="160" class="mf-map" marker-end="url(#mfg-r13-map)"/><clipPath id="mfg-r13-n2"><circle cx="410" cy="208" r="44"/></clipPath><image href="assets/img/method/map_node_r13_2.jpg" x="366" y="164" width="88" height="88" preserveAspectRatio="xMidYMid slice" clip-path="url(#mfg-r13-n2)"/><circle cx="410" cy="208" r="44" class="mf-frame mf-frame--node c2"/></svg></div><div class="ps-mapfig__tabs" role="tablist" aria-label="Sequence"><button type="button" role="tab" class="ps-mapfig__tab" data-mapseq-tab="k00" aria-selected="true">Peak kept</button><button type="button" role="tab" class="ps-mapfig__tab" data-mapseq-tab="k05" aria-selected="false">Alternative peak</button><button type="button" role="tab" class="ps-mapfig__tab" data-mapseq-tab="r13" aria-selected="false">Null hypothesis</button></div></div></figure>
+      <p class="ps-short">To scale our feed-forward model to map arbitrary-length videos online, we reconstruct overlapping local
+        submaps, level each submap with its predicted gravity, and freeze its local geometry. Global mapping then reduces to
+        estimating each submap's 4-DoF Sim(2) pose: 2D position, heading, and metric scale. We optimize these poses in a pose
+        graph that combines locally accurate ego-motion with map localization, which provides global references. To resolve
+        ambiguities in map localization, we formulate map constraints as a max-mixture with a null hypothesis, dynamically
+        selecting the candidate peak consistent with ego-motion or rejecting uninformative map predictions.</p>
+      </div>
+      </div>
+
+      <h3 id="mapping" style="text-align:center;" class="mt-5">Large-Scale Online Metric Mapping from Monocular Video</h3>
+      <hr class="hr">
+      <div class="ps-seq" data-seq>
+        <div class="ps-seq__stage" data-split="50">
+          <div class="ps-seq__pane ps-seq__pane--a">
+            <video data-seq-video muted playsinline loop preload="none"
+              poster="assets/video/mapping/boreas_ind1718_chase.jpg"></video>
+          </div>
+          <div class="ps-seq__pane ps-seq__pane--b">
+            <video data-seq-video-b muted playsinline preload="none" tabindex="-1" aria-label="Top-down view"></video>
+          </div>
+          <div class="ps-seq__line" data-seq-line></div>
+          <button type="button" class="ps-seq__handle" data-seq-divider role="slider" aria-orientation="horizontal"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"
+            aria-label="Divider between the chase view (left) and the top-down view (right)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>
+          </button>
+          <div class="ps-seq__inset" data-seq-inset hidden>
+            <video muted playsinline preload="none" tabindex="-1" aria-label="Input video"></video>
+            <span class="ps-seq__name">Input</span>
+          </div>
+          <div class="ps-seq__tele" data-seq-tele hidden role="img"
+            aria-label="Speed, heading and distance travelled, ours and ground truth"></div>
+          <span class="ps-seq__title" data-seq-title></span>
+          <div class="ps-seq__controls">
+            <button type="button" class="ps-seq__btn" data-seq-play aria-label="Pause">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ps-seq__seek" data-seq-seek min="0" max="1000" step="1" value="0"
+              aria-label="Position in the video">
+            <span class="ps-seq__time" data-seq-time aria-hidden="true">0:00 / -:--</span>
+            <div class="ps-seq__speed" data-seq-speed>
+              <input type="range" class="ps-seq__rate" data-seq-rate-bar min="0.5" max="3" step="0.1" value="1"
+                aria-label="Playback speed">
+              <button type="button" class="ps-seq__btn ps-seq__btn--text" data-seq-rate
+                aria-label="Playback speed">1&times;</button>
+            </div>
+            <button type="button" class="ps-seq__btn" data-seq-full aria-label="Full screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ps-seq__strip">
+          <div class="ps-seq__track" role="group" aria-label="Choose a sequence">
+            <button type="button" class="ps-seq__thumb" aria-pressed="true"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/boreas_ind1718_chase.mp4"
+              data-poster="assets/video/mapping/boreas_ind1718_chase.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/boreas_ind1718_top.mp4"
+              data-top-poster="assets/video/mapping/boreas_ind1718_top.jpg"
+              data-telemetry="assets/video/mapping/boreas_ind1718_telemetry.json"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/boreas_ind1718_input.mp4" data-input-start="52"
+              data-input-height="0.38"
+              data-title="Boreas, night drive">
+              <img src="assets/video/mapping/boreas_ind1718_input.jpg" width="286" height="240"
+                alt="Boreas, night drive: input video" loading="lazy">
+              <span class="ps-seq__name">Boreas</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/oxford_bod_night21_c18r0_chase.mp4"
+              data-poster="assets/video/mapping/oxford_bod_night21_c18r0_chase.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/oxford_bod_night21_c18r0_top.mp4"
+              data-top-poster="assets/video/mapping/oxford_bod_night21_c18r0_top.jpg"
+              data-telemetry="assets/video/mapping/oxford_bod_night21_c18r0_telemetry.json"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/oxford_bod_night21_c18r0_input.mp4" data-input-start="39"
+              data-title="Oxford Night">
+              <img src="assets/video/mapping/oxford_bod_night21_c18r0_input.jpg" width="240" height="240"
+                alt="Oxford Night: input video" loading="lazy">
+              <span class="ps-seq__name">Oxford Night</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_00_chase.mp4"
+              data-poster="assets/video/mapping/kitti_00_chase.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_00_top.mp4"
+              data-top-poster="assets/video/mapping/kitti_00_top.jpg"
+              data-telemetry="assets/video/mapping/kitti_00_telemetry.json"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_00_input.mp4" data-input-start="17.5"
+              data-title="KITTI 00">
+              <img src="assets/video/mapping/kitti_00_input.jpg" width="792" height="240"
+                alt="KITTI 00: input video" loading="lazy">
+              <span class="ps-seq__name">KITTI 00</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_02_chase.mp4"
+              data-poster="assets/video/mapping/kitti_02_chase.jpg"
+              data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_02_top.mp4"
+              data-top-poster="assets/video/mapping/kitti_02_top.jpg"
+              data-telemetry="assets/video/mapping/kitti_02_telemetry.json"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/kitti_02_input.mp4" data-input-start="7.5"
+              data-title="KITTI 02">
+              <img src="assets/video/mapping/kitti_02_input.jpg" width="792" height="240"
+                alt="KITTI 02: input video" loading="lazy">
+              <span class="ps-seq__name">KITTI 02</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <section class="ps-lm" id="loopmap" data-lm>
+      <h3 class="ps-lm__title">Comparison with SOTA Methods</h3>
+      <hr class="hr ps-lm__hr">
+      <div class="ps-cmp" data-cmp>
+        <div class="ps-lm__score">
+          <div class="ps-lm__side ps-lm__side--lm"><span class="ps-lm__name">LoopMap</span><span class="ps-lm__num" data-cmp-score-lm></span></div>
+          <div class="ps-lm__side ps-lm__side--mom"><span class="ps-lm__name">MoM</span><span class="ps-lm__num" data-cmp-score-mom></span></div>
+          <span class="ps-lm__metric">3-D ATE</span>
+        </div>
+        <div class="ps-cmp__stage" data-cmp-stage>
+          <div class="ps-cmp__frames" data-cmp-frames></div>
+          <div class="ps-cmp__controls">
+            <button type="button" class="ps-seq__btn" data-cmp-play aria-label="Pause">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ps-seq__seek" data-cmp-seek min="0" max="1000" step="1" value="0"
+              aria-label="Position in the video">
+            <span class="ps-seq__time" data-cmp-time aria-hidden="true">0:00 / -:--</span>
+            <button type="button" class="ps-seq__btn" data-cmp-full aria-label="Full screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ps-cmp__scenes" role="group" aria-label="Choose a sequence">
+          <button type="button" class="ps-cmp__scene" data-cmp-scene aria-pressed="true"
+            data-chase="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/boreas_ind1718_chase.mp4" data-chase-poster="assets/video/loopmap/boreas_ind1718_chase.jpg"
+            data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/boreas_ind1718_topdown.mp4" data-top-poster="assets/video/loopmap/boreas_ind1718_topdown.jpg"
+            data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/boreas_ind1718_input.mp4" data-input-poster="assets/video/loopmap/boreas_ind1718_input.jpg"
+            data-col="ind1718" data-mom="4.89" data-lm="471.24">
+            Boreas, night drive
+          </button>
+          <button type="button" class="ps-cmp__scene" data-cmp-scene aria-pressed="false"
+            data-chase="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s317_chase.mp4" data-chase-poster="assets/video/loopmap/lamaria_s317_chase.jpg"
+            data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s317_topdown.mp4" data-top-poster="assets/video/loopmap/lamaria_s317_topdown.jpg"
+            data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s317_input.mp4" data-input-poster="assets/video/loopmap/lamaria_s317_input.jpg"
+            data-col="s317" data-mom="2.55" data-lm="192.01">
+            LaMAria s317
+          </button>
+          <button type="button" class="ps-cmp__scene" data-cmp-scene aria-pressed="false"
+            data-chase="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s119_chase.mp4" data-chase-poster="assets/video/loopmap/lamaria_s119_chase.jpg"
+            data-top="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s119_topdown.mp4" data-top-poster="assets/video/loopmap/lamaria_s119_topdown.jpg"
+            data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/loopmap/lamaria_s119_input.mp4" data-input-poster="assets/video/loopmap/lamaria_s119_input.jpg"
+            data-col="s119" data-mom="1.11" data-lm="8.94">
+            LaMAria s119
+          </button>
+        </div>
+        <p class="ps-under">
+          While feed-forward methods such as LoopMap and other
+          state-of-the-art hybrid approaches achieve impressive results on short sequences, they can still drift or
+          collapse on long sequences or under visual degradation. By grounding monocular reconstruction onto 2D street maps, MoM
+          handles these challenging scenes and achieves large-scale dense metric mapping without horizontal drift.
+          Notably, MoM achieves virtually identical ATE under Sim(3) and SE(3) alignment on LaMAria, highlighting the accuracy of
+          its <b class="ps-kw ps-kw--metric">metric scale</b> across kilometer-scale reconstructions.
+        </p>
+        <div class="ps-cmp__results">
+          <table class="ps-cmp__table">
+            <thead>
+              <tr><th class="ps-cmp__unit" colspan="2" rowspan="2">ATE (m)</th><th class="ps-cmp__unit"></th><th colspan="12" class="is-sep">LaMAria</th></tr>
+              <tr>
+                <th class="ps-cmp__align">Alignment</th>
+                <th data-col="r11" class="is-sep">r11</th><th data-col="r12">r12</th><th data-col="r13">r13</th>
+                <th data-col="s119">s119</th><th data-col="s120">s120</th><th data-col="s211">s211</th>
+                <th data-col="s212">s212</th><th data-col="s317">s317</th><th data-col="s318">s318</th>
+                <th data-col="s410">s410</th><th data-col="s411">s411</th><th class="is-sep">Mean</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="rowgroup" rowspan="5" class="ps-cmp__dim">3-D</th><th scope="row">AMB3R-SLAM</th><td class="ps-cmp__align">Sim(3)</td>
+                <td data-col="r11" class="is-sep">4.45</td><td data-col="r12">32.23</td><td data-col="r13">38.09</td>
+                <td data-col="s119">21.06</td><td data-col="s120">36.69</td><td data-col="s211">39.32</td>
+                <td data-col="s212">50.13</td><td data-col="s317">76.88</td><td data-col="s318">57.64</td>
+                <td data-col="s410">88.72</td><td data-col="s411">24.79</td><td class="is-sep">42.73</td>
+              </tr>
+              <tr>
+                <th scope="row">VidMap</th><td class="ps-cmp__align">Sim(3)</td>
+                <td data-col="r11" class="is-sep">1.56</td><td data-col="r12">5.74</td><td data-col="r13">51.30</td>
+                <td data-col="s119">14.87</td><td data-col="s120">25.87</td><td data-col="s211">43.87</td>
+                <td data-col="s212">19.33</td><td data-col="s317">69.61</td><td data-col="s318">48.39</td>
+                <td data-col="s410">187.03</td><td data-col="s411">17.84</td><td class="is-sep">44.13</td>
+              </tr>
+              <tr>
+                <th scope="row">LoopMap</th><td class="ps-cmp__align">Sim(3)</td>
+                <td data-col="r11" class="is-sep"><b>0.65</b></td><td data-col="r12">2.80</td><td data-col="r13"><b>1.76</b></td>
+                <td data-col="s119">8.94</td><td data-col="s120">2.97</td><td data-col="s211">9.31</td>
+                <td data-col="s212">185.34</td><td data-col="s317">192.01</td><td data-col="s318">16.74</td>
+                <td data-col="s410">39.83</td><td data-col="s411">55.19</td><td class="is-sep">46.87</td>
+              </tr>
+              <tr>
+                <th scope="row">MoM</th><td class="ps-cmp__align">Sim(3)</td>
+                <td data-col="r11" class="is-sep">0.95</td><td data-col="r12"><b>1.14</b></td><td data-col="r13">2.55</td>
+                <td data-col="s119"><b>1.11</b></td><td data-col="s120"><b>2.31</b></td><td data-col="s211"><b>1.23</b></td>
+                <td data-col="s212"><b>2.29</b></td><td data-col="s317"><b>2.55</b></td><td data-col="s318"><b>3.46</b></td>
+                <td data-col="s410"><b>2.36</b></td><td data-col="s411"><b>2.80</b></td><td class="is-sep ps-cmp__noted"><b>2.07</b><span class="ps-note" aria-hidden="true"><svg viewBox="0 0 40 30" preserveAspectRatio="none"><defs><linearGradient id="ps-note-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8bb0ff"/><stop offset="0.5" stop-color="#c3a3ff"/><stop offset="1" stop-color="#eeb0d8"/></linearGradient></defs><path class="ps-note__arc" d="M4,1.5 C27,-1.5 31,31.5 4,28.5"/><path class="ps-note__top" d="M10.5,-2.2 L4,1.5 L10.8,4.6"/><path class="ps-note__bot" d="M10.8,25.4 L4,28.5 L10.5,32.2"/></svg><span class="ps-note__txt">metric scale</span></span></td>
+              </tr>
+              <tr class="is-group is-metric">
+                <th scope="row"><span class="ps-hz">MoM</span></th><td class="ps-cmp__align"><span class="ps-hz">SE(3)</span></td>
+                <td data-col="r11" class="is-sep"><span class="ps-hz">0.96</span></td><td data-col="r12"><span class="ps-hz">1.15</span></td><td data-col="r13"><span class="ps-hz">2.55</span></td>
+                <td data-col="s119"><span class="ps-hz">1.14</span></td><td data-col="s120"><span class="ps-hz">2.41</span></td><td data-col="s211"><span class="ps-hz">1.23</span></td>
+                <td data-col="s212"><span class="ps-hz">2.30</span></td><td data-col="s317"><span class="ps-hz">2.55</span></td><td data-col="s318"><span class="ps-hz">3.47</span></td>
+                <td data-col="s410"><span class="ps-hz">2.36</span></td><td data-col="s411"><span class="ps-hz">2.80</span></td><td class="is-sep"><span class="ps-hz">2.08</span></td>
+              </tr>
+              <tr class="is-group">
+                <th scope="rowgroup" class="ps-cmp__dim">2-D</th><th scope="row">MoM</th><td class="ps-cmp__align ps-cmp__noted">None<span class="ps-note ps-note--geo" aria-hidden="true"><svg viewBox="0 0 26 22" preserveAspectRatio="none"><path class="ps-note__arc" d="M25,19 C13,20 5,15 4,2"/><path class="ps-note__top" d="M1.84,6.51 L4,2 L6.83,6.12"/></svg><span class="ps-note__txt">geo-referenced (metric-scale)</span></span></td>
+                <td data-col="r11" class="is-sep">0.86</td><td data-col="r12">0.94</td><td data-col="r13">2.15</td>
+                <td data-col="s119">0.96</td><td data-col="s120">2.45</td><td data-col="s211">1.12</td>
+                <td data-col="s212">1.94</td><td data-col="s317">2.28</td><td data-col="s318">1.31</td>
+                <td data-col="s410">2.14</td><td data-col="s411">1.76</td><td class="is-sep">1.63</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      </section>
+
+      <h3 id="georef" style="text-align:center;" class="mt-5">Geo-Referencing</h3>
+      <hr class="hr">
+      <div class="ps-seq" data-seq>
+        <div class="ps-seq__stage">
+          <div class="ps-seq__pane ps-seq__pane--a">
+            <video data-seq-video muted playsinline loop preload="none"
+              poster="assets/video/mapping/geo_lamaria_s317_chase.jpg"></video>
+          </div>
+          <div class="ps-seq__inset" data-seq-inset hidden>
+            <video muted playsinline preload="none" tabindex="-1" aria-label="Input video"></video>
+            <span class="ps-seq__name">Input</span>
+          </div>
+          <span class="ps-seq__title" data-seq-title></span>
+          <div class="ps-seq__controls">
+            <button type="button" class="ps-seq__btn" data-seq-play aria-label="Pause">
+              <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+            </button>
+            <input type="range" class="ps-seq__seek" data-seq-seek min="0" max="1000" step="1" value="0"
+              aria-label="Position in the video">
+            <span class="ps-seq__time" data-seq-time aria-hidden="true">0:00 / -:--</span>
+            <div class="ps-seq__speed" data-seq-speed>
+              <input type="range" class="ps-seq__rate" data-seq-rate-bar min="0.5" max="3" step="0.1" value="1"
+                aria-label="Playback speed">
+              <button type="button" class="ps-seq__btn ps-seq__btn--text" data-seq-rate
+                aria-label="Playback speed">1&times;</button>
+            </div>
+            <button type="button" class="ps-seq__btn" data-seq-full aria-label="Full screen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="ps-seq__strip">
+          <div class="ps-seq__track" role="group" aria-label="Choose a sequence">
+            <button type="button" class="ps-seq__thumb" aria-pressed="true"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_lamaria_s317_chase.mp4"
+              data-poster="assets/video/mapping/geo_lamaria_s317_chase.jpg"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_lamaria_s317_input.mp4" data-input-start="9.08"
+              data-title="LaMAria 317">
+              <img src="assets/video/mapping/geo_lamaria_s317_input.jpg" width="240" height="240"
+                alt="LaMAria, sequence 317: input video" loading="lazy">
+              <span class="ps-seq__name">LaMAria 317</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_lamaria_s119_chase.mp4"
+              data-poster="assets/video/mapping/geo_lamaria_s119_chase.jpg"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_lamaria_s119_input.mp4" data-input-start="28.35"
+              data-title="LaMAria 119">
+              <img src="assets/video/mapping/geo_lamaria_s119_input.jpg" width="240" height="240"
+                alt="LaMAria, sequence 119: input video" loading="lazy">
+              <span class="ps-seq__name">LaMAria 119</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_oxford_keb04_chase.mp4"
+              data-poster="assets/video/mapping/geo_oxford_keb04_chase.jpg"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_oxford_keb04_input.mp4" data-input-start="6"
+              data-title="Oxford, Keble College">
+              <img src="assets/video/mapping/geo_oxford_keb04_input.jpg" width="240" height="240"
+                alt="Oxford Day and Night, Keble College: input video" loading="lazy">
+              <span class="ps-seq__name">Oxford Keble 4</span>
+            </button>
+            <button type="button" class="ps-seq__thumb" aria-pressed="false"
+              data-src="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_oxford_keb03_chase.mp4"
+              data-poster="assets/video/mapping/geo_oxford_keb03_chase.jpg"
+              data-input="https://storage.googleapis.com/niantic-lon-static/research/mom/mapping/geo_oxford_keb03_input.mp4" data-input-start="2.3"
+              data-title="Oxford, Keble College">
+              <img src="assets/video/mapping/geo_oxford_keb03_input.jpg" width="240" height="240"
+                alt="Oxford Day and Night, Keble College: input video" loading="lazy">
+              <span class="ps-seq__name">Oxford Keble 3</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="ps-under">
+        MoM grounds monocular 3D reconstruction onto 2D street maps. Therefore, its metric tracking and mapping are
+        naturally geo-referenced in absolute geographic coordinates. It achieves higher accuracy than consumer-grade GPS,
+        which suffers from multipath errors in urban areas.
+      </p>
+
+      <h3 style="text-align:center;" id="citation" class="mt-5">BibTeX</h3>
+      <hr>
+      <p>If you find this work useful for your research, please consider citing our paper:</p>
+      <div class="card">
+        <div class="text-end">
+          <button type="button" class="btn btn-secondary btn-sm m-2 mb-0" onclick="copyBibtex(this)">Copy</button>
+        </div>
+        <pre id="bibtex" class="card-text">
+@article{mom2026,
+    title={{MoM: Metric World Mapping on Maps}},
+    author={Wang, Hengyi and Bruns, Leonard and Barroso-Laguna, Axel and Paul, Alan Savio and Chen, Shuai and Cavallari, Tommaso and Prisacariu, Victor Adrian and Brachmann, Eric},
+    journal={arXiv},
+    year={2026}
+}</pre>
+      </div>
+
+      <footer style="margin-bottom:2rem;">
+        <p style="font-size:0.9em; text-align:center;">
+          Template based on
+          <a href="https://nianticspatial.github.io/autocompass/">AutoCompass</a> and
+          <a href="https://nianticspatial.github.io/fastforward/">FastForward</a>.
+          Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.
+        </p>
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+    crossorigin="anonymous"></script>
+  <script src="assets/hero.js?v=117060f9"></script>
+  <script src="assets/sequences.js?v=b13493f7"></script>
+  <script src="assets/tour.js?v=5c789861"></script>
+  <script src="assets/compare.js?v=7e1717e1"></script>
+  <script src="assets/method.js?v=b92911cd"></script>
+  <script>
+    // dark or light page: the toggle in the section bar (the mode itself is set in the <head>). The new page spreads
+    // from the toggle over the old one as a widening circle with a glowing edge (View Transitions; styles in
+    // assets/hero.css). Browsers without View Transitions fade the colours; with reduced motion the page changes at once.
+    (function () {
+      const html = document.documentElement, toggle = document.querySelector('[data-theme-toggle]');
+      const SWITCH = { duration: 1100, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' };
+      const show = () => {
+        const dark = html.classList.contains('theme-dark');
+        toggle.setAttribute('aria-pressed', dark);
+        toggle.title = dark ? 'Switch to the light page' : 'Switch to the dark page';
+      };
+      let running = null;
+      // the two modes differ in one box (the title block's bottom padding, style.css): what is in the middle of the
+      // screen keeps its place, the page scrolls by the difference (the browser's own scroll anchoring is off meanwhile).
+      // The element is picked before a View Transition starts: during one, every point of the screen belongs to <html>
+      const probe = () => {
+        const anchor = document.elementFromPoint(innerWidth / 2, innerHeight / 2) || document.body;
+        return { anchor, before: anchor.getBoundingClientRect().top };
+      };
+      const apply = (dark, at = probe()) => {
+        const { anchor, before } = at;
+        html.style.overflowAnchor = 'none';
+        html.classList.toggle('theme-dark', dark);
+        const shift = anchor.getBoundingClientRect().top - before;
+        if (shift) window.scrollTo({ top: scrollY + shift, behavior: 'instant' });
+        requestAnimationFrame(() => { html.style.overflowAnchor = ''; });
+        try { localStorage.setItem('mom-theme', dark ? 'dark' : 'light'); } catch (e) { }
+        show();
+      };
+      const flip = () => {
+        const dark = !html.classList.contains('theme-dark');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return apply(dark);
+        if (!document.startViewTransition) {
+          html.classList.add('theme-fade');
+          apply(dark);
+          setTimeout(() => html.classList.remove('theme-fade'), 700);
+          return;
+        }
+        const box = toggle.getBoundingClientRect();
+        const x = box.left + box.width / 2, y = box.top + box.height / 2;
+        const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2;
+        const sweep = document.createElement('div');
+        sweep.className = 'ps-theme-sweep';
+        sweep.setAttribute('aria-hidden', 'true');
+        sweep.style.setProperty('--sweep-x', x + 'px');
+        sweep.style.setProperty('--sweep-y', y + 'px');
+        const at = probe();
+        const t = running = document.startViewTransition(() => { document.body.append(sweep); apply(dark, at); });
+        t.ready.then(() => {
+          html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+            { ...SWITCH, pseudoElement: '::view-transition-new(root)' });
+          sweep.animate({ '--sweep-r': ['0px', r + 'px'] }, SWITCH);
+          // dusk: the light page dims before the night reaches it
+          if (dark) html.animate({ filter: ['brightness(1)', 'brightness(0.6)'] }, { ...SWITCH, pseudoElement: '::view-transition-old(root)' });
+        }).catch(() => { });
+        t.finished.catch(() => { }).then(() => { sweep.remove(); if (running === t) running = null; });
+      };
+      toggle.addEventListener('click', flip);
+      // while the switch runs, the browser gives every click to <html> (the switch's pictures lie over the page):
+      // a click on the toggle's place then switches back
+      document.addEventListener('click', (e) => {
+        if (!running || e.target !== html) return;
+        const r = toggle.getBoundingClientRect();
+        if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) flip();
+      });
+      show();
+    })();
+    function copyBibtex(button) {
+      navigator.clipboard.writeText(document.getElementById('bibtex').innerText.trim()).then(() => {
+        button.textContent = 'Copied!';
+        setTimeout(() => button.textContent = 'Copy', 1500);
+      });
+    }
+  </script>
+</body>
+
+</html>
