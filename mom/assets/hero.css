@@ -130,6 +130,7 @@
   font-size: 0.92rem;
 }
 .ps-hero__more a:hover, .ps-hero__more a:focus-visible { background: rgba(255, 255, 255, 0.12); }
+.ps-hero__more-all { margin-top: 4px; padding-top: 4px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 
 /* ---------- title block ---------- */
 .ps-hero__title {                       /* centred in the upper middle, above the Earth's limb */
