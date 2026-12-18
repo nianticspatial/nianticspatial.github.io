@@ -85,6 +85,7 @@ h1 {
 }
 .ps-links a:hover, .ps-links a:focus-visible { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
 .ps-links .fa-3x { font-size: 1.05em; }
+.ps-links .ai { font-size: 1.25em; }
 
 /* added: figures */
 .ps-figure {
